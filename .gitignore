@@ -1,0 +1,19 @@
+.DS_Store
+Thumbs.db
+
+# Temporary browser validation artifacts
+.chrome-*/
+codex-*-check.png
+codex-*-preview.png
+codex-*-measure.png
+
+# Local editor and environment files
+.vscode/
+.idea/
+.env
+.env.*
+
+# Dependency/build folders, in case the project is migrated later
+node_modules/
+dist/
+build/

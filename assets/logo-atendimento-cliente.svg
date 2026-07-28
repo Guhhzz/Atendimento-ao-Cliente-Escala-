@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 260" role="img" aria-labelledby="title desc">
+  <title id="title">Atendimento ao Cliente Gazin</title>
+  <desc id="desc">Logo de atendimento ao cliente com headset, texto azul e assinatura Gazin.</desc>
+  <defs>
+    <linearGradient id="blue" x1="133" x2="214" y1="48" y2="140" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1c96ff"/>
+      <stop offset="1" stop-color="#0067ff"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(72 8)">
+    <path d="M42 78a49 49 0 0 1 98 0" fill="none" stroke="#404040" stroke-width="13" stroke-linecap="butt"/>
+    <path d="M41 78h13v21H41a10.5 10.5 0 0 1 0-21Z" fill="#404040"/>
+    <path d="M120 80c17 0 28-1 37-3-7 28-27 45-58 50l-7-20c18-4 28-12 31-27Z" fill="#0067ff"/>
+
+    <circle cx="90" cy="69" r="27" fill="url(#blue)" stroke="#fff" stroke-width="5"/>
+    <path d="M57 122c9-24 21-35 33-35 13 0 25 11 34 35H57Z" fill="url(#blue)"/>
+    <path d="M55 125c17 13 38 17 60 11 16-5 29-15 38-29h-18c-8 8-18 14-30 17-15 4-28 2-40-6l-10 7Z" fill="#0067ff"/>
+
+    <circle cx="72" cy="136" r="4" fill="#333"/>
+    <circle cx="90" cy="136" r="4" fill="#333"/>
+    <circle cx="108" cy="136" r="4" fill="#333"/>
+  </g>
+
+  <text x="180" y="198" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800" letter-spacing=".05em" fill="#0067ff">ATENDIMENTO AO CLIENTE</text>
+
+  <g transform="translate(132 212)">
+    <path d="M9 2h94l-10 28H0L9 2Z" fill="#102aa5"/>
+    <path d="M15 7h78l-6 18H8l7-18Z" fill="#fff"/>
+    <path d="M20 10h61l-4 12H15l5-12Z" fill="#102aa5"/>
+    <text x="49" y="21" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="14" font-style="italic" fill="#fff">Gazin</text>
+  </g>
+</svg>

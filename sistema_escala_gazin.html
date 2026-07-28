@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sistema demonstrativo de escala mensal para o Departamento de Atendimento ao Cliente da Gazin." />
+  <title>Gazin Escalas | Atendimento ao Cliente</title>
+  <style>
+    :root {
+      --brand-950: #05275f;
+      --brand-900: #073579;
+      --brand-800: #084694;
+      --brand-700: #0758bd;
+      --brand-600: #0b6be7;
+      --brand-500: #2b82f0;
+      --brand-100: #dcecff;
+      --brand-50: #eef6ff;
+      --accent: #e5252a;
+      --accent-dark: #c8191e;
+      --ink-950: #10213f;
+      --ink-800: #243653;
+      --ink-700: #40516b;
+      --ink-600: #5f6f86;
+      --ink-500: #7b889c;
+      --line: #dfe7f1;
+      --line-strong: #cbd7e6;
+      --surface: #ffffff;
+      --surface-soft: #f7f9fc;
+      --canvas: #f1f5fa;
+      --success: #12945f;
+      --success-soft: #e7f8f0;
+      --warning: #b66a08;
+      --warning-soft: #fff3dc;
+      --danger: #cf2d3a;
+      --danger-soft: #ffebee;
+      --purple: #7754d8;
+      --purple-soft: #f0ebff;
+      --cyan: #087f9b;
+      --cyan-soft: #e4f7fb;
+      --slate: #5d6b7c;
+      --slate-soft: #edf1f5;
+      --shadow-sm: 0 2px 10px rgba(25, 52, 91, 0.08);
+      --shadow-md: 0 12px 32px rgba(25, 52, 91, 0.13);
+      --shadow-lg: 0 24px 64px rgba(8, 37, 84, 0.22);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --sidebar-w: 278px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      color: var(--ink-950);
+      background: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    [hidden] { display: none !important; }
+    .icon { width: 19px; height: 19px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .icon-lg { width: 24px; height: 24px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* Login */
+    .login-screen {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: minmax(420px, 0.9fr) minmax(520px, 1.1fr);
+      background: #fff;
+    }
+    .login-visual {
+      position: relative;
+      overflow: hidden;
+      padding: 52px;
+      color: #fff;
+      background:
+        radial-gradient(circle at 16% 18%, rgba(67, 151, 255, 0.55), transparent 26%),
+        radial-gradient(circle at 82% 72%, rgba(229, 37, 42, 0.34), transparent 24%),
+        linear-gradient(145deg, var(--brand-950), var(--brand-700));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .login-visual::before,
+    .login-visual::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.16);
+      pointer-events: none;
+    }
+    .login-visual::before { width: 560px; height: 560px; right: -280px; top: -170px; }
+    .login-visual::after { width: 360px; height: 360px; left: -190px; bottom: -140px; }
+    .brand-lockup { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+      display: grid;
+      place-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .brand-mark::before { content: ""; width: 24px; height: 24px; border-radius: 7px 14px 7px 14px; background: var(--brand-600); transform: rotate(-11deg); }
+    .brand-mark::after { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); right: 8px; top: 8px; border: 2px solid #fff; }
+    .brand-lockup strong { display: block; font-size: 24px; line-height: 1; letter-spacing: .01em; }
+    .brand-lockup span { display: block; margin-top: 5px; color: rgba(255,255,255,.74); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .login-copy { position: relative; z-index: 1; max-width: 660px; margin: 70px 0 42px; }
+    .login-copy .eyebrow { color: #bcd8ff; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; }
+    .login-copy h1 { margin: 14px 0 20px; max-width: 610px; font-size: clamp(42px, 5vw, 68px); line-height: 1.02; letter-spacing: -.045em; }
+    .login-copy p { max-width: 580px; margin: 0; color: rgba(255,255,255,.78); font-size: 18px; line-height: 1.65; }
+    .login-feature-grid { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; }
+    .login-feature { padding: 18px; border-radius: 18px; background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.15); backdrop-filter: blur(12px); }
+    .login-feature .icon { color: #fff; }
+    .login-feature strong { display: block; margin-top: 13px; font-size: 14px; }
+    .login-feature span { display: block; margin-top: 6px; color: rgba(255,255,255,.66); font-size: 12px; line-height: 1.45; }
+    .login-panel { padding: 48px clamp(36px, 6vw, 92px); display: flex; align-items: center; justify-content: center; background: linear-gradient(180deg,#fff,#f9fbfe); }
+    .login-card { width: min(500px, 100%); }
+    .login-card h2 { margin: 0; font-size: 34px; letter-spacing: -.035em; }
+    .login-card > p { margin: 12px 0 28px; color: var(--ink-600); line-height: 1.6; }
+    .role-tabs { display: grid; grid-template-columns: 1fr 1fr; padding: 5px; border-radius: 14px; background: #edf3fa; margin-bottom: 26px; }
+    .role-tab { border: 0; background: transparent; color: var(--ink-600); padding: 12px 16px; border-radius: 11px; font-weight: 700; transition: .2s; }
+    .role-tab.active { background: #fff; color: var(--brand-800); box-shadow: var(--shadow-sm); }
+    .login-form { display: none; }
+    .login-form.active { display: block; animation: fade .22s ease; }
+    .form-field { margin-bottom: 17px; }
+    .form-field label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; color: var(--ink-800); }
+    .input-wrap { position: relative; }
+    .input-wrap .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-500); pointer-events: none; }
+    .input-wrap input, .input-wrap select { padding-left: 43px; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink-950);
+      border-radius: 11px;
+      padding: 12px 13px;
+      outline: none;
+      transition: border-color .18s, box-shadow .18s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--brand-500); box-shadow: 0 0 0 4px rgba(43,130,240,.12); }
+    textarea { min-height: 92px; resize: vertical; line-height: 1.5; }
+    .password-toggle { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; color: var(--ink-500); padding: 6px; }
+    .login-submit { width: 100%; display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 12px; padding: 14px 18px; background: linear-gradient(135deg,var(--brand-700),var(--brand-500)); color: #fff; font-weight: 800; box-shadow: 0 12px 24px rgba(11,107,231,.24); }
+    .login-submit:hover { filter: brightness(1.03); transform: translateY(-1px); }
+    .demo-note { margin-top: 18px; padding: 14px 16px; border-radius: 12px; background: var(--brand-50); border: 1px solid var(--brand-100); color: var(--ink-700); font-size: 13px; line-height: 1.55; }
+    .demo-note strong { color: var(--brand-800); }
+    .login-error { min-height: 21px; margin: 10px 0 0; color: var(--danger); font-size: 13px; font-weight: 700; }
+    .restricted-back { margin-bottom: 24px; padding-left: 0; }
+    .restricted-back:hover { transform: none; }
+
+    /* Shell */
+    .app-shell { min-height: 100vh; }
+    .sidebar {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: var(--sidebar-w);
+      z-index: 50;
+      color: #fff;
+      background:
+        radial-gradient(circle at 20% 12%, rgba(69,143,246,.35), transparent 27%),
+        linear-gradient(180deg,var(--brand-950),#062f6e 56%,#05285e);
+      display: flex;
+      flex-direction: column;
+      padding: 24px 18px 18px;
+      box-shadow: 12px 0 36px rgba(4,34,80,.10);
+      transition: transform .25s ease;
+    }
+    .sidebar .brand-lockup { padding: 4px 8px 22px; }
+    .sidebar .brand-mark { width: 42px; height: 42px; border-radius: 13px; }
+    .sidebar .brand-lockup strong { font-size: 20px; }
+    .sidebar-user { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12); }
+    .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #dce8f8; border: 2px solid rgba(255,255,255,.78); flex: 0 0 auto; }
+    .avatar.sm { width: 30px; height: 30px; border-width: 1px; }
+    .avatar.lg { width: 72px; height: 72px; border-width: 3px; }
+    .sidebar-user strong { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 160px; }
+    .sidebar-user span { display: block; margin-top: 4px; color: rgba(255,255,255,.64); font-size: 11px; }
+    .nav-group-label { margin: 25px 12px 8px; color: rgba(255,255,255,.42); font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 5px; }
+    .nav-btn { border: 0; width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 12px; color: rgba(255,255,255,.72); background: transparent; text-align: left; font-weight: 650; font-size: 13px; transition: .18s; }
+    .nav-btn:hover { color: #fff; background: rgba(255,255,255,.08); }
+    .nav-btn.active { color: #fff; background: linear-gradient(135deg,rgba(43,130,240,.68),rgba(43,130,240,.35)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }
+    .sidebar-spacer { flex: 1; }
+    .sidebar-foot { border-top: 1px solid rgba(255,255,255,.10); padding-top: 14px; }
+    .sidebar-foot .nav-btn { color: rgba(255,255,255,.62); }
+    .main-shell { margin-left: var(--sidebar-w); min-height: 100vh; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 0 30px;
+      background: rgba(255,255,255,.91);
+      border-bottom: 1px solid rgba(203,215,230,.8);
+      backdrop-filter: blur(15px);
+    }
+    .topbar-left { min-width: 0; display: flex; align-items: center; gap: 14px; }
+    .mobile-menu-btn { display: none; border: 0; background: var(--brand-50); color: var(--brand-800); width: 42px; height: 42px; border-radius: 12px; align-items: center; justify-content: center; }
+    .topbar-title { min-width: 0; }
+    .topbar-title small { display: block; color: var(--ink-500); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+    .topbar-title h1 { margin: 4px 0 0; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .topbar-actions { display: flex; align-items: center; gap: 10px; }
+    .role-badge { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border-radius: 999px; background: var(--brand-50); color: var(--brand-800); font-size: 12px; font-weight: 800; border: 1px solid var(--brand-100); }
+    .icon-btn { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink-700); }
+    .icon-btn:hover { border-color: var(--brand-100); color: var(--brand-700); background: var(--brand-50); }
+    .content { padding: 26px 30px 40px; }
+    .page { display: none; }
+    .page.active { display: block; animation: fade .22s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+    /* Shared controls */
+    .page-hero { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 20px; }
+    .page-hero h2 { margin: 0; font-size: 30px; letter-spacing: -.035em; }
+    .page-hero p { margin: 9px 0 0; color: var(--ink-600); line-height: 1.55; }
+    .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .btn { border: 1px solid transparent; border-radius: 11px; padding: 11px 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 750; font-size: 13px; transition: .18s; white-space: nowrap; }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { color: #fff; background: linear-gradient(135deg,var(--brand-700),var(--brand-500)); box-shadow: 0 8px 18px rgba(11,107,231,.20); }
+    .btn-secondary { color: var(--ink-800); background: #fff; border-color: var(--line-strong); }
+    .btn-secondary:hover { color: var(--brand-800); border-color: var(--brand-100); background: var(--brand-50); }
+    .btn-danger { color: var(--danger); background: var(--danger-soft); border-color: #ffd2d8; }
+    .btn-soft { color: var(--brand-800); background: var(--brand-50); border-color: var(--brand-100); }
+    .btn-ghost { color: var(--ink-700); background: transparent; border-color: transparent; }
+    .btn-sm { padding: 8px 10px; font-size: 12px; border-radius: 9px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); }
+
+    /* Calendar */
+    .viewer-picker-card {
+      margin-bottom: 18px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background:
+        radial-gradient(circle at 96% 0%, rgba(43,130,240,.13), transparent 33%),
+        linear-gradient(135deg,#fff,#f7fbff);
+      border-color: var(--brand-100);
+    }
+    .viewer-picker-copy { display: flex; align-items: center; gap: 13px; min-width: 240px; }
+    .viewer-picker-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; color: var(--brand-700); background: var(--brand-50); flex: 0 0 auto; }
+    .viewer-picker-copy strong { display: block; font-size: 14px; }
+    .viewer-picker-copy span { display: block; margin-top: 5px; color: var(--ink-600); font-size: 12px; line-height: 1.45; }
+    .viewer-picker-fields { flex: 1; display: grid; grid-template-columns: minmax(170px,.72fr) minmax(230px,1.08fr) minmax(280px,1.2fr); gap: 10px; }
+    .viewer-picker-field label { display: block; margin: 0 0 6px; color: var(--ink-600); font-size: 10px; font-weight: 850; text-transform: uppercase; letter-spacing: .08em; }
+    .viewer-picker-field select { height: 42px; padding-top: 8px; padding-bottom: 8px; }
+    .viewer-scope-toggle { min-height: 42px; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border: 1px solid var(--line-strong); border-radius: 11px; background: #edf3fa; }
+    .viewer-scope-btn { min-width: 0; border: 0; border-radius: 8px; padding: 7px 10px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; background: transparent; color: var(--ink-600); font-size: 11px; font-weight: 800; white-space: nowrap; transition: .18s; }
+    .viewer-scope-btn .icon { width: 16px; height: 16px; }
+    .viewer-scope-btn:hover { color: var(--brand-800); background: rgba(255,255,255,.55); }
+    .viewer-scope-btn.active { color: var(--brand-800); background: #fff; box-shadow: var(--shadow-sm); }
+    .admin-team-control { display: inline-flex; align-items: center; gap: 8px; padding: 5px 7px 5px 10px; border-radius: 11px; border: 1px solid var(--line); background: #fff; }
+    .admin-team-control span { color: var(--ink-500); font-size: 10px; font-weight: 850; text-transform: uppercase; letter-spacing: .07em; }
+    .admin-team-control select { width: auto; min-width: 175px; height: 30px; padding: 3px 30px 3px 8px; border: 0; box-shadow: none; font-size: 12px; font-weight: 750; color: var(--brand-800); }
+    .admin-team-control select:focus { box-shadow: none; }
+    .calendar-toolbar-card { padding: 14px; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .month-nav { display: flex; align-items: center; gap: 8px; }
+    .month-title { min-width: 190px; text-align: center; font-weight: 850; font-size: 18px; }
+    .month-picker { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .toolbar-right { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
+    .search-box { position: relative; min-width: 220px; }
+    .search-box .icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--ink-500); }
+    .search-box input { height: 40px; padding: 9px 12px 9px 39px; border-radius: 10px; }
+    .switch-line { display: inline-flex; align-items: center; gap: 9px; padding: 0 4px; color: var(--ink-700); font-size: 12px; font-weight: 700; }
+    .switch { position: relative; width: 42px; height: 23px; flex: 0 0 auto; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; border-radius: 999px; background: #cbd5e2; transition: .2s; }
+    .slider::before { content: ""; position: absolute; width: 17px; height: 17px; left: 3px; top: 3px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.18); transition: .2s; }
+    .switch input:checked + .slider { background: var(--brand-600); }
+    .switch input:checked + .slider::before { transform: translateX(19px); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 13px; margin-bottom: 16px; }
+    .kpi-card { min-height: 108px; padding: 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .kpi-card small { display: block; color: var(--ink-500); font-weight: 750; }
+    .kpi-card strong { display: block; margin-top: 8px; font-size: 28px; letter-spacing: -.04em; }
+    .kpi-card .kpi-icon { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: var(--brand-50); color: var(--brand-700); }
+    .kpi-card:nth-child(2) .kpi-icon { background: var(--success-soft); color: var(--success); }
+    .kpi-card:nth-child(3) .kpi-icon { background: var(--warning-soft); color: var(--warning); }
+    .kpi-card:nth-child(4) .kpi-icon { background: var(--purple-soft); color: var(--purple); }
+    .kpi-card:nth-child(5) .kpi-icon { background: var(--cyan-soft); color: var(--cyan); }
+    .calendar-card { overflow: hidden; }
+    .calendar-weekdays { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); background: #f6f8fb; border-bottom: 1px solid var(--line); }
+    .calendar-weekdays div { padding: 12px 10px; text-align: center; color: var(--ink-500); font-size: 11px; font-weight: 850; text-transform: uppercase; letter-spacing: .07em; border-right: 1px solid var(--line); }
+    .calendar-weekdays div:last-child { border-right: 0; }
+    .calendar-grid { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); }
+    .day-cell { min-height: 154px; padding: 9px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; transition: background .15s; position: relative; overflow: hidden; }
+    .day-cell:nth-child(7n) { border-right: 0; }
+    .day-cell:hover { background: #fbfdff; }
+    .day-cell.outside { background: #f9fafc; }
+    .day-cell.outside .day-number { color: #b7c1ce; }
+    .day-cell.weekend:not(.outside) { background: #fcfdff; }
+    .day-cell.today { box-shadow: inset 0 0 0 2px var(--brand-500); }
+    .day-cell.drop-target { background: var(--brand-50); box-shadow: inset 0 0 0 2px var(--brand-500); }
+    .day-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .day-number { width: 27px; height: 27px; border-radius: 9px; display: grid; place-items: center; color: var(--ink-700); font-size: 12px; font-weight: 850; }
+    .today .day-number { background: var(--brand-700); color: #fff; }
+    .day-add { opacity: 0; border: 0; background: var(--brand-50); color: var(--brand-700); width: 27px; height: 27px; border-radius: 8px; display: grid; place-items: center; transition: .18s; }
+    .day-cell:hover .day-add, .day-add:focus { opacity: 1; }
+    .schedule-list { display: grid; gap: 5px; }
+    .schedule-chip { width: 100%; display: flex; align-items: center; gap: 7px; min-width: 0; padding: 5px 6px; border-radius: 9px; border: 1px solid transparent; background: #f8fafc; color: var(--ink-800); text-align: left; transition: .15s; }
+    .schedule-chip:hover { border-color: var(--line-strong); background: #fff; transform: translateX(1px); }
+    .schedule-chip .avatar { width: 25px; height: 25px; border: 1px solid #fff; }
+    .chip-main { min-width: 0; flex: 1; }
+    .chip-name { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; font-weight: 800; }
+    .chip-meta { display: flex; align-items: center; gap: 5px; margin-top: 2px; min-width: 0; }
+    .chip-time { color: var(--ink-500); font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; flex: 0 0 auto; }
+    .note-indicator { color: var(--warning); display: inline-flex; margin-left: auto; }
+    .note-indicator .icon { width: 12px; height: 12px; }
+    .more-chip { border: 0; background: transparent; color: var(--brand-700); font-size: 10px; font-weight: 850; padding: 3px 6px; text-align: left; }
+    .day-empty { display: grid; place-items: center; height: 74px; color: #a0acba; font-size: 10px; text-align: center; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; padding: 14px 4px 0; }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-600); font-size: 11px; font-weight: 700; }
+    .legend-item .status-dot { width: 8px; height: 8px; }
+
+    /* Status colors */
+    .st-work { --status: #168b5a; --status-soft: #e8f8f0; }
+    .st-home { --status: #087f9b; --status-soft: #e4f7fb; }
+    .st-oncall { --status: #0758bd; --status-soft: #e9f2ff; }
+    .st-training { --status: #7754d8; --status-soft: #f0ebff; }
+    .st-off { --status: #cf2d3a; --status-soft: #ffebee; }
+    .st-vacation { --status: #d47b05; --status-soft: #fff3dc; }
+    .st-bank { --status: #9a5a15; --status-soft: #fff0df; }
+    .st-work .status-dot, .st-home .status-dot, .st-oncall .status-dot, .st-training .status-dot, .st-off .status-dot, .st-vacation .status-dot, .st-bank .status-dot { background: var(--status); }
+    .schedule-chip.st-work, .schedule-chip.st-home, .schedule-chip.st-oncall, .schedule-chip.st-training, .schedule-chip.st-off, .schedule-chip.st-vacation, .schedule-chip.st-bank { background: var(--status-soft); }
+    .status-badge { display: inline-flex; align-items: center; gap: 7px; border-radius: 999px; padding: 6px 9px; font-size: 11px; font-weight: 850; color: var(--status); background: var(--status-soft); }
+
+    /* Matrix */
+    .matrix-card { overflow: hidden; }
+    .matrix-scroll { overflow: auto; max-height: calc(100vh - 255px); }
+    .matrix-table { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; font-size: 11px; }
+    .matrix-table th, .matrix-table td { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: center; }
+    .matrix-table thead th { position: sticky; top: 0; z-index: 4; background: #f6f8fb; color: var(--ink-600); height: 50px; min-width: 48px; font-size: 10px; }
+    .matrix-table th.employee-col { left: 0; z-index: 6; min-width: 230px; width: 230px; text-align: left; padding: 0 14px; }
+    .matrix-table tbody th.employee-col { position: sticky; left: 0; z-index: 3; background: #fff; height: 58px; }
+    .matrix-employee { display: flex; align-items: center; gap: 9px; }
+    .matrix-employee .avatar { width: 31px; height: 31px; border-color: var(--line); }
+    .matrix-employee strong { display: block; color: var(--ink-900); font-size: 11px; max-width: 150px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .matrix-employee span { display: block; margin-top: 3px; color: var(--ink-500); font-size: 9px; }
+    .matrix-cell { min-width: 48px; height: 58px; padding: 4px; background: #fff; }
+    .matrix-cell.weekend { background: #fafbfd; }
+    .matrix-status { width: 34px; height: 34px; margin: auto; display: grid; place-items: center; border: 1px solid transparent; border-radius: 10px; font-size: 9px; font-weight: 900; color: var(--status); background: var(--status-soft); }
+    .matrix-status:hover { border-color: var(--status); }
+    .matrix-empty { width: 34px; height: 34px; margin: auto; display: grid; place-items: center; border-radius: 10px; color: #c1cad5; border: 1px dashed #d9e0e9; }
+    .matrix-empty:hover { color: var(--brand-700); border-color: var(--brand-300,#93c0fa); background: var(--brand-50); }
+    .day-head-mini strong { display: block; font-size: 12px; color: var(--ink-800); }
+    .day-head-mini span { display: block; margin-top: 3px; font-size: 8px; text-transform: uppercase; }
+
+    /* Employees */
+    .employee-controls { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-bottom: 16px; }
+    .employee-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+    .employee-card { padding: 18px; position: relative; overflow: hidden; }
+    .employee-card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--brand-500); }
+    .employee-top { display: flex; align-items: center; gap: 13px; }
+    .employee-top .avatar { width: 52px; height: 52px; border-color: var(--line); }
+    .employee-info { min-width: 0; flex: 1; }
+    .employee-info h3 { margin: 0; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .employee-info p { margin: 5px 0 0; color: var(--ink-500); font-size: 11px; }
+    .employee-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 16px; }
+    .employee-meta div { padding: 10px; border-radius: 10px; background: var(--surface-soft); }
+    .employee-meta span { display: block; color: var(--ink-500); font-size: 9px; text-transform: uppercase; font-weight: 800; letter-spacing: .05em; }
+    .employee-meta strong { display: block; margin-top: 5px; font-size: 11px; color: var(--ink-800); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .employee-actions { display: flex; gap: 7px; margin-top: 14px; }
+    .empty-state { padding: 48px 24px; text-align: center; }
+    .empty-state .empty-icon { width: 64px; height: 64px; margin: 0 auto 16px; display: grid; place-items: center; border-radius: 20px; background: var(--brand-50); color: var(--brand-700); }
+    .empty-state h3 { margin: 0; }
+    .empty-state p { color: var(--ink-600); }
+
+    /* Data page */
+    .settings-grid { display: grid; grid-template-columns: 1.05fr .95fr; gap: 16px; }
+    .settings-card { padding: 22px; }
+    .settings-card h3 { margin: 0; font-size: 17px; }
+    .settings-card > p { margin: 8px 0 20px; color: var(--ink-600); font-size: 13px; line-height: 1.55; }
+    .action-list { display: grid; gap: 10px; }
+    .action-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
+    .action-row strong { display: block; font-size: 13px; }
+    .action-row span { display: block; margin-top: 4px; color: var(--ink-500); font-size: 11px; line-height: 1.45; }
+    .logo-preview { width: 96px; height: 96px; border: 1px dashed var(--line-strong); border-radius: 18px; display: grid; place-items: center; overflow: hidden; background: #fff; }
+    .logo-preview img { width: 100%; height: 100%; object-fit: contain; padding: 8px; }
+    .settings-note { display: flex; gap: 12px; padding: 16px; border-radius: 14px; background: var(--warning-soft); color: #7e4b0a; border: 1px solid #f5d6a4; line-height: 1.55; font-size: 12px; }
+    .settings-note .icon { flex: 0 0 auto; margin-top: 1px; }
+    .storage-meter { margin-top: 18px; }
+    .storage-track { height: 9px; background: #edf1f6; border-radius: 999px; overflow: hidden; }
+    .storage-bar { height: 100%; width: 0; background: linear-gradient(90deg,var(--brand-500),var(--brand-700)); border-radius: inherit; }
+    .storage-meta { display: flex; justify-content: space-between; margin-top: 8px; color: var(--ink-500); font-size: 10px; }
+
+    /* Help */
+    .help-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+    .help-card { padding: 22px; }
+    .help-card .help-icon { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--brand-50); color: var(--brand-700); margin-bottom: 16px; }
+    .help-card h3 { margin: 0 0 8px; font-size: 16px; }
+    .help-card p { margin: 0; color: var(--ink-600); line-height: 1.65; font-size: 13px; }
+    .help-steps { margin: 14px 0 0; padding-left: 20px; color: var(--ink-700); line-height: 1.75; font-size: 12px; }
+
+    /* Modals */
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 22px; background: rgba(5,24,55,.55); backdrop-filter: blur(6px); }
+    .modal-backdrop.open { display: flex; animation: modalFade .18s ease; }
+    @keyframes modalFade { from { opacity: 0; } to { opacity: 1; } }
+    .modal { width: min(720px,100%); max-height: calc(100vh - 44px); background: #fff; border-radius: 22px; box-shadow: var(--shadow-lg); overflow: hidden; display: flex; flex-direction: column; }
+    .modal.wide { width: min(980px,100%); }
+    .modal-head { padding: 20px 22px; display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; border-bottom: 1px solid var(--line); }
+    .modal-head h3 { margin: 0; font-size: 20px; }
+    .modal-head p { margin: 7px 0 0; color: var(--ink-500); font-size: 12px; }
+    .modal-close { border: 0; background: var(--surface-soft); color: var(--ink-600); width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; }
+    .modal-body { padding: 22px; overflow: auto; }
+    .modal-foot { padding: 16px 22px; display: flex; justify-content: flex-end; gap: 9px; border-top: 1px solid var(--line); background: #fbfcfe; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .employee-day-list { display: grid; gap: 10px; }
+    .employee-day-row { display: grid; grid-template-columns: 38px minmax(130px,1.2fr) 150px 145px minmax(150px,1fr); align-items: center; gap: 10px; padding: 11px; border: 1px solid var(--line); border-radius: 13px; }
+    .employee-day-row .avatar { width: 36px; height: 36px; border-color: var(--line); }
+    .employee-day-name strong { display: block; font-size: 12px; }
+    .employee-day-name span { display: block; color: var(--ink-500); font-size: 10px; margin-top: 3px; }
+    .employee-day-row select, .employee-day-row input { padding: 9px 10px; font-size: 11px; border-radius: 9px; }
+    .employee-day-row.off-row { opacity: .62; background: #fafbfd; }
+    .check-box { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; color: var(--ink-700); }
+    .check-box input { width: 17px; height: 17px; accent-color: var(--brand-600); }
+    .weekday-selector { display: grid; grid-template-columns: repeat(7,1fr); gap: 8px; }
+    .weekday-selector label { position: relative; }
+    .weekday-selector input { position: absolute; opacity: 0; pointer-events: none; }
+    .weekday-selector span { display: grid; place-items: center; min-height: 42px; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--ink-600); font-size: 11px; font-weight: 800; background: #fff; }
+    .weekday-selector input:checked + span { color: var(--brand-800); background: var(--brand-50); border-color: var(--brand-500); box-shadow: inset 0 0 0 1px var(--brand-500); }
+    .employee-check-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; max-height: 230px; overflow: auto; padding: 4px; }
+    .employee-check { display: flex; align-items: center; gap: 9px; padding: 10px; border: 1px solid var(--line); border-radius: 11px; }
+    .employee-check input { width: 17px; height: 17px; accent-color: var(--brand-600); }
+    .employee-check .avatar { width: 31px; height: 31px; border-color: var(--line); }
+    .employee-check strong { font-size: 11px; }
+    .photo-picker { display: flex; align-items: center; gap: 16px; }
+    .photo-preview { width: 86px; height: 86px; border-radius: 50%; object-fit: cover; border: 3px solid var(--brand-100); background: var(--brand-50); }
+    .detail-profile { display: flex; gap: 15px; align-items: center; padding: 16px; border-radius: 16px; background: var(--brand-50); border: 1px solid var(--brand-100); margin-bottom: 18px; }
+    .detail-profile h4 { margin: 0; font-size: 17px; }
+    .detail-profile p { margin: 5px 0 0; color: var(--ink-600); font-size: 12px; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 11px; }
+    .detail-item { padding: 13px; border-radius: 12px; background: var(--surface-soft); border: 1px solid var(--line); }
+    .detail-item span { display: block; color: var(--ink-500); font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+    .detail-item strong { display: block; margin-top: 7px; font-size: 13px; color: var(--ink-800); }
+    .detail-note { margin-top: 11px; padding: 14px; border-radius: 12px; background: var(--warning-soft); color: #78480b; border: 1px solid #f3d19a; font-size: 12px; line-height: 1.6; }
+    .viewer-day-summary { display: flex; align-items: center; gap: 9px; margin-bottom: 12px; padding: 11px 13px; border-radius: 12px; color: var(--brand-800); background: var(--brand-50); border: 1px solid var(--brand-100); font-size: 12px; }
+    .viewer-day-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .viewer-day-card { min-width: 0; padding: 14px; border: 1px solid var(--line); border-radius: 15px; background: #fff; box-shadow: 0 4px 14px rgba(25,52,91,.06); }
+    .viewer-day-card .detail-profile { margin-bottom: 11px; padding: 12px; }
+    .viewer-day-card .detail-profile .avatar { width: 54px; height: 54px; }
+    .viewer-day-card .detail-profile h4 { font-size: 14px; }
+    .viewer-day-card .detail-grid { gap: 8px; }
+    .viewer-day-card .detail-item { padding: 10px; }
+    .viewer-day-card .detail-note { padding: 11px; }
+
+    /* Toast */
+    .toast-stack { position: fixed; right: 24px; bottom: 24px; z-index: 180; display: grid; gap: 10px; width: min(370px,calc(100vw - 32px)); }
+    .toast { display: flex; gap: 12px; align-items: flex-start; padding: 14px 15px; border-radius: 14px; color: #fff; background: #143158; box-shadow: var(--shadow-lg); animation: toastIn .22s ease; }
+    .toast.success { background: #0e7650; }
+    .toast.error { background: #a92330; }
+    .toast .icon { margin-top: 1px; }
+    .toast strong { display: block; font-size: 13px; }
+    .toast span { display: block; margin-top: 4px; font-size: 11px; color: rgba(255,255,255,.76); line-height: 1.45; }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+    .sidebar-overlay { display: none; position: fixed; inset: 0; z-index: 45; background: rgba(4,26,62,.45); }
+
+    @media (max-width: 1320px) {
+      .kpi-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .employee-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .day-cell { min-height: 142px; }
+    }
+    @media (max-width: 1050px) {
+      :root { --sidebar-w: 268px; }
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: none; }
+      .sidebar-overlay.open { display: block; }
+      .main-shell { margin-left: 0; }
+      .mobile-menu-btn { display: inline-flex; }
+      .login-screen { grid-template-columns: 1fr; }
+      .login-visual { min-height: 420px; }
+      .login-copy { margin: 50px 0 34px; }
+      .login-panel { padding-top: 60px; padding-bottom: 60px; }
+      .calendar-toolbar-card { align-items: flex-start; flex-direction: column; }
+      .viewer-picker-card { align-items: flex-start; flex-wrap: wrap; }
+      .viewer-picker-fields { min-width: 100%; grid-template-columns: repeat(3,minmax(0,1fr)); }
+      .toolbar-right { justify-content: flex-start; }
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .login-visual { display: none; }
+      .login-panel { min-height: 100vh; padding: 32px 22px; }
+      .topbar { height: 68px; padding: 0 16px; }
+      .topbar-title small { display: none; }
+      .topbar-title h1 { font-size: 16px; }
+      .role-badge { display: none; }
+      .admin-team-control span { display: none; }
+      .admin-team-control select { min-width: 138px; }
+      .content { padding: 20px 14px 34px; }
+      .page-hero { align-items: flex-start; flex-direction: column; }
+      .page-hero h2 { font-size: 25px; }
+      .toolbar { width: 100%; }
+      .toolbar .btn { flex: 1; }
+      .kpi-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .kpi-card { min-height: 94px; padding: 14px; }
+      .kpi-card strong { font-size: 23px; }
+      .calendar-card { overflow-x: auto; }
+      .calendar-weekdays, .calendar-grid { min-width: 760px; }
+      .search-box { min-width: 100%; }
+      .viewer-picker-card { padding: 16px; }
+      .viewer-picker-fields { grid-template-columns: 1fr; min-width: 100%; }
+      .viewer-picker-card > .btn { width: 100%; }
+      .toolbar-right { width: 100%; }
+      .month-title { min-width: 160px; }
+      .employee-grid, .help-grid { grid-template-columns: 1fr; }
+      .employee-controls { align-items: stretch; flex-direction: column; }
+      .employee-day-row { grid-template-columns: 34px 1fr; }
+      .employee-day-row > select, .employee-day-row > input { grid-column: 1 / -1; }
+      .form-grid, .detail-grid, .viewer-day-list { grid-template-columns: 1fr; }
+      .form-grid .full { grid-column: auto; }
+      .weekday-selector { grid-template-columns: repeat(4,1fr); }
+      .employee-check-grid { grid-template-columns: 1fr; }
+      .modal-backdrop { padding: 10px; align-items: flex-end; }
+      .modal { max-height: calc(100vh - 20px); border-radius: 20px 20px 0 0; }
+      .action-row { align-items: flex-start; flex-direction: column; }
+      .action-row .btn { width: 100%; }
+    }
+    @media print {
+      body { background: #fff; }
+      .sidebar, .topbar, .viewer-picker-card, .page-hero .toolbar, .calendar-toolbar-card .toolbar-right, .calendar-toolbar-card .switch-line, .legend, .toast-stack { display: none !important; }
+      .main-shell { margin: 0; }
+      .content { padding: 0; }
+      .page:not(.active) { display: none !important; }
+      .calendar-toolbar-card, .kpi-card, .calendar-card, .matrix-card { box-shadow: none; }
+      .calendar-toolbar-card { border: 0; padding: 0 0 12px; }
+      .day-cell { min-height: 125px; break-inside: avoid; }
+      .matrix-scroll { overflow: visible; max-height: none; }
+      .matrix-table thead th, .matrix-table th.employee-col { position: static; }
+    }
+  </style>
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 3v4M17 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.5A3.5 3.5 0 0 0 12.5 15h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 8a3 3 0 0 1 0 6M17.5 15a3.5 3.5 0 0 1 2.5 3.35V20"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6M4.5 11.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.4 2.4 0 1 1 3.7 2c-.9.6-1.4 1.1-1.4 2M12 17h.01"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4.2-1 10.5-10.5-3.2-3.2L5 15.8 4 20ZM13.8 7l3.2 3.2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 10v7M14 10v7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m4 4 16 16M9.9 6.2A8.8 8.8 0 0 1 12 6c5.8 0 9 6 9 6a15.6 15.6 0 0 1-2.1 3M6.3 7.3C4.2 9.1 3 12 3 12s3.2 6 9 6c1.3 0 2.5-.3 3.5-.7M10.2 10.2a2.5 2.5 0 0 0 3.6 3.6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 4.5-4 3.2 3 2.3-2 4 3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6.1 8.4A7 7 0 0 1 18.7 7M17.9 15.6A7 7 0 0 1 5.3 17"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9h-6v-5h-4v5H4z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4M12 16h.01"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></symbol>
+  </svg>
+
+  <section class="login-screen" id="loginScreen" hidden>
+    <div class="login-visual">
+      <div class="brand-lockup">
+        <div class="brand-mark" aria-hidden="true"></div>
+        <div><strong>Gazin Escalas</strong><span>Atendimento ao Cliente</span></div>
+      </div>
+      <div class="login-copy">
+        <div class="eyebrow">Área restrita de gestão</div>
+        <h1>Permissões certas para manter cada núcleo organizado.</h1>
+        <p>O administrador acessa todos os núcleos. Cada coordenador pode incluir colaboradores e editar somente a escala da própria equipe.</p>
+      </div>
+      <div class="login-feature-grid">
+        <div class="login-feature"><svg class="icon icon-lg"><use href="#i-lock"/></svg><strong>Acesso controlado</strong><span>Somente administrador e coordenadores cadastrados entram na gestão.</span></div>
+        <div class="login-feature"><svg class="icon icon-lg"><use href="#i-users"/></svg><strong>Permissão por núcleo</strong><span>O coordenador fica vinculado exclusivamente à equipe sob sua responsabilidade.</span></div>
+        <div class="login-feature"><svg class="icon icon-lg"><use href="#i-eye"/></svg><strong>Consulta sem login</strong><span>Os colaboradores veem a equipe do dia e podem filtrar somente a própria escala.</span></div>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <button class="btn btn-ghost restricted-back" id="backToViewerBtn" type="button"><svg class="icon"><use href="#i-chevron-left"/></svg>Voltar para a visualização</button>
+        <h2>Área restrita</h2>
+        <p>Entre com o usuário cadastrado para administrar as escalas. O núcleo é definido automaticamente pela permissão da conta.</p>
+
+        <form class="login-form active" id="restrictedLoginForm">
+          <div class="form-field">
+            <label for="accessLogin">Usuário ou e-mail</label>
+            <div class="input-wrap">
+              <svg class="icon"><use href="#i-users"/></svg>
+              <input id="accessLogin" type="text" autocomplete="username" placeholder="Digite o seu usuário" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="accessPassword">Senha de acesso</label>
+            <div class="input-wrap">
+              <svg class="icon"><use href="#i-lock"/></svg>
+              <input id="accessPassword" type="password" autocomplete="current-password" placeholder="Digite a sua senha" required />
+              <button class="password-toggle" id="togglePassword" type="button" aria-label="Mostrar senha"><svg class="icon"><use href="#i-eye"/></svg></button>
+            </div>
+          </div>
+          <button class="login-submit" type="submit"><svg class="icon"><use href="#i-lock"/></svg>Entrar na área de gestão</button>
+          <div class="demo-note"><strong>Acessos demonstrativos:</strong> administrador: <strong>admin</strong> / <strong>1234</strong>. Os coordenadores de exemplo também utilizam a senha <strong>1234</strong>.</div>
+          <div class="login-error" id="restrictedLoginError" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark" id="sidebarBrandMark" aria-hidden="true"></div>
+        <div><strong id="sidebarBrandName">Gazin Escalas</strong><span id="sidebarDepartment">Atendimento ao Cliente</span></div>
+      </div>
+      <div class="sidebar-user">
+        <img class="avatar" id="sidebarUserAvatar" alt="Foto do usuário" />
+        <div><strong id="sidebarUserName">Usuário</strong><span id="sidebarUserRole">Perfil</span></div>
+      </div>
+      <div class="nav-group-label">Planejamento</div>
+      <nav class="nav-list" aria-label="Navegação principal">
+        <button class="nav-btn active" data-page="calendar"><svg class="icon"><use href="#i-calendar"/></svg>Escala mensal</button>
+        <button class="nav-btn" data-page="matrix"><svg class="icon"><use href="#i-grid"/></svg>Grade da equipe</button>
+        <button class="nav-btn editor-only" data-page="employees"><svg class="icon"><use href="#i-users"/></svg>Colaboradores</button>
+      </nav>
+      <div class="nav-group-label">Sistema</div>
+      <nav class="nav-list">
+        <button class="nav-btn admin-only" data-page="data"><svg class="icon"><use href="#i-database"/></svg>Dados e configurações</button>
+        <button class="nav-btn" data-page="help"><svg class="icon"><use href="#i-help"/></svg>Como utilizar</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-foot">
+        <button class="nav-btn" id="sessionActionBtn"><svg class="icon"><use href="#i-lock"/></svg><span id="sessionActionLabel">Área restrita</span></button>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu"><svg class="icon icon-lg"><use href="#i-menu"/></svg></button>
+          <div class="topbar-title"><small id="topbarBreadcrumb">Departamento de Atendimento ao Cliente</small><h1 id="topbarPageTitle">Escala mensal</h1></div>
+        </div>
+        <div class="topbar-actions">
+          <label class="admin-team-control admin-only" for="adminTeamSelect"><span>Núcleo</span><select id="adminTeamSelect" aria-label="Selecionar núcleo"></select></label>
+          <span class="role-badge" id="topbarRoleBadge"><svg class="icon"><use href="#i-eye"/></svg>Visualização</span>
+          <button class="icon-btn" id="topbarHelpBtn" aria-label="Abrir ajuda"><svg class="icon"><use href="#i-help"/></svg></button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="page active" id="page-calendar">
+          <div class="viewer-picker-card card viewer-only">
+            <div class="viewer-picker-copy">
+              <div class="viewer-picker-icon"><svg class="icon icon-lg"><use href="#i-eye"/></svg></div>
+              <div><strong>Consulta sem login</strong><span>Escolha o seu núcleo e o seu nome. Veja toda a equipe ou filtre somente a sua escala.</span></div>
+            </div>
+            <div class="viewer-picker-fields">
+              <div class="viewer-picker-field"><label for="viewerTeamSelect">Núcleo</label><select id="viewerTeamSelect"></select></div>
+              <div class="viewer-picker-field"><label for="viewerEmployeeSelect">Meu nome</label><select id="viewerEmployeeSelect"></select></div>
+              <div class="viewer-picker-field">
+                <label>Visualização da escala</label>
+                <div class="viewer-scope-toggle" role="group" aria-label="Escolher visualização da escala">
+                  <button class="viewer-scope-btn active" id="viewerScopeTeamBtn" type="button" data-viewer-scope="team" aria-pressed="true"><svg class="icon"><use href="#i-users"/></svg>Equipe completa</button>
+                  <button class="viewer-scope-btn" id="viewerScopeMineBtn" type="button" data-viewer-scope="mine" aria-pressed="false"><svg class="icon"><use href="#i-filter"/></svg>Somente eu</button>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-secondary" id="viewerRestrictedBtn" type="button"><svg class="icon"><use href="#i-lock"/></svg>Área restrita</button>
+          </div>
+          <div class="page-hero">
+            <div><h2 id="calendarHeroTitle">Escala mensal da equipe</h2><p id="calendarHeroSubtitle">Organize jornadas e consulte rapidamente quem estará disponível em cada dia.</p></div>
+            <div class="toolbar">
+              <button class="btn btn-secondary" id="printCalendarBtn"><svg class="icon"><use href="#i-print"/></svg>Imprimir</button>
+              <button class="btn btn-primary editor-only" id="openBulkBtn"><svg class="icon"><use href="#i-plus"/></svg>Preencher período</button>
+            </div>
+          </div>
+
+          <div class="calendar-toolbar-card card">
+            <div class="month-nav">
+              <button class="icon-btn" id="prevMonthBtn" aria-label="Mês anterior"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+              <button class="btn btn-ghost month-title" id="monthTitleBtn" type="button">Mês</button>
+              <input class="month-picker" id="monthPicker" type="month" />
+              <button class="icon-btn" id="nextMonthBtn" aria-label="Próximo mês"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+              <button class="btn btn-soft btn-sm" id="todayBtn">Hoje</button>
+            </div>
+            <div class="toolbar-right">
+              <div class="search-box editor-only"><svg class="icon"><use href="#i-search"/></svg><input id="calendarSearch" type="search" placeholder="Buscar colaborador" /></div>
+              <label class="switch-line editor-only"><span class="switch"><input type="checkbox" id="showAbsencesToggle" /><span class="slider"></span></span>Mostrar folgas, férias e banco de horas</label>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="calendarKpis"></div>
+          <div class="calendar-card card">
+            <div class="calendar-weekdays"><div>Segunda</div><div>Terça</div><div>Quarta</div><div>Quinta</div><div>Sexta</div><div>Sábado</div><div>Domingo</div></div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+          <div class="legend" id="statusLegend"></div>
+        </section>
+
+        <section class="page" id="page-matrix">
+          <div class="page-hero">
+            <div><h2>Grade mensal da equipe</h2><p>Compare toda a escala em uma única tabela. Clique em uma célula para consultar ou editar.</p></div>
+            <div class="toolbar"><button class="btn btn-secondary" id="printMatrixBtn"><svg class="icon"><use href="#i-print"/></svg>Imprimir grade</button><button class="btn btn-primary editor-only" id="openBulkFromMatrixBtn"><svg class="icon"><use href="#i-plus"/></svg>Preencher período</button></div>
+          </div>
+          <div class="calendar-toolbar-card card">
+            <div class="month-nav">
+              <button class="icon-btn" id="matrixPrevBtn"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+              <div class="month-title" id="matrixMonthTitle">Mês</div>
+              <button class="icon-btn" id="matrixNextBtn"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+            </div>
+            <div class="toolbar-right"><div class="search-box editor-only"><svg class="icon"><use href="#i-search"/></svg><input id="matrixSearch" type="search" placeholder="Buscar colaborador" /></div></div>
+          </div>
+          <div class="matrix-card card"><div class="matrix-scroll" id="matrixScroll"><table class="matrix-table" id="matrixTable"></table></div></div>
+          <div class="legend" id="matrixLegend"></div>
+        </section>
+
+        <section class="page" id="page-employees">
+          <div class="page-hero">
+            <div><h2>Colaboradores da equipe</h2><p>Cadastre agentes, atualize horários padrão e inclua as fotos exibidas na escala.</p></div>
+            <div class="toolbar"><button class="btn btn-primary" id="addEmployeeBtn"><svg class="icon"><use href="#i-plus"/></svg>Novo colaborador</button></div>
+          </div>
+          <div class="employee-controls">
+            <div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="employeeSearch" type="search" placeholder="Buscar por nome, matrícula ou e-mail" /></div>
+            <span class="role-badge" id="employeeCountBadge"><svg class="icon"><use href="#i-users"/></svg>0 colaboradores</span>
+          </div>
+          <div class="employee-grid" id="employeeGrid"></div>
+        </section>
+
+        <section class="page" id="page-data">
+          <div class="page-hero">
+            <div><h2>Dados e configurações</h2><p>Personalize a identificação do sistema, gere backups e exporte a escala do mês.</p></div>
+          </div>
+          <div class="settings-grid">
+            <div class="settings-card card">
+              <h3>Identidade do sistema</h3>
+              <p>Esses dados aparecem no menu e nos arquivos exportados.</p>
+              <div class="form-grid">
+                <div class="form-field"><label for="settingSystemName">Nome do sistema</label><input id="settingSystemName" maxlength="40" /></div>
+                <div class="form-field"><label for="settingDepartment">Departamento</label><input id="settingDepartment" maxlength="60" /></div>
+                <div class="form-field full"><label>Logo opcional</label><div class="photo-picker"><div class="logo-preview" id="logoPreview"></div><div><input id="logoFileInput" type="file" accept="image/*" hidden /><button class="btn btn-secondary" id="chooseLogoBtn"><svg class="icon"><use href="#i-image"/></svg>Selecionar logo</button><button class="btn btn-ghost btn-sm" id="removeLogoBtn">Remover</button></div></div></div>
+                <div class="form-field"><label for="settingDefaultShift">Jornada padrão</label><input id="settingDefaultShift" placeholder="08:00 - 17:20" maxlength="30" /></div>
+              </div>
+              <button class="btn btn-primary" id="saveSettingsBtn"><svg class="icon"><use href="#i-check"/></svg>Salvar configurações</button>
+              <div class="storage-meter"><div class="storage-track"><div class="storage-bar" id="storageBar"></div></div><div class="storage-meta"><span id="storageUsed">0 KB usados</span><span>Armazenamento local do navegador</span></div></div>
+            </div>
+
+            <div class="settings-card card">
+              <h3>Acessos e permissões</h3>
+              <p>O administrador tem visão de todos os núcleos. Cada coordenador fica limitado à equipe vinculada à sua conta.</p>
+              <div class="action-list" id="accessAccountList"></div>
+              <div class="settings-note" style="margin-top:18px"><svg class="icon"><use href="#i-info"/></svg><div>As contas demonstrativas serão substituídas pela relação oficial de administradores e coordenadores informada pelo departamento.</div></div>
+            </div>
+
+            <div class="settings-card card">
+              <h3>Backup e exportação</h3>
+              <p>Transfira o protótipo entre computadores ou gere uma planilha simples da escala atual.</p>
+              <div class="action-list">
+                <div class="action-row"><div><strong>Exportar backup completo</strong><span>Baixa equipes, colaboradores, fotos e escalas em JSON.</span></div><button class="btn btn-secondary btn-sm" id="exportJsonBtn"><svg class="icon"><use href="#i-download"/></svg>Baixar JSON</button></div>
+                <div class="action-row"><div><strong>Importar backup</strong><span>Substitui os dados locais por um arquivo JSON válido.</span></div><div><input id="importJsonInput" type="file" accept="application/json,.json" hidden /><button class="btn btn-secondary btn-sm" id="importJsonBtn"><svg class="icon"><use href="#i-upload"/></svg>Importar</button></div></div>
+                <div class="action-row"><div><strong>Exportar escala do mês</strong><span>Gera CSV compatível com Excel, filtrado para a equipe atual.</span></div><button class="btn btn-secondary btn-sm" id="exportCsvBtn"><svg class="icon"><use href="#i-download"/></svg>Baixar CSV</button></div>
+                <div class="action-row"><div><strong>Restaurar dados demonstrativos</strong><span>Apaga as alterações locais e recria o exemplo inicial.</span></div><button class="btn btn-danger btn-sm" id="resetDemoBtn"><svg class="icon"><use href="#i-refresh"/></svg>Restaurar</button></div>
+              </div>
+              <div class="settings-note" style="margin-top:18px"><svg class="icon"><use href="#i-alert"/></svg><div><strong>Importante:</strong> esta versão é um protótipo HTML offline. As permissões são simuladas no navegador. Para que coordenadores editem e todos os colaboradores enxerguem as mesmas informações em computadores diferentes, o sistema precisa ser publicado com autenticação, backend e banco de dados central.</div></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="page-help">
+          <div class="page-hero"><div><h2>Como utilizar</h2><p>Um guia rápido para administradores, coordenadores e colaboradores utilizarem o protótipo.</p></div></div>
+          <div class="help-grid">
+            <article class="help-card card"><div class="help-icon"><svg class="icon icon-lg"><use href="#i-calendar"/></svg></div><h3>Montar a escala mensal</h3><p>O administrador ou coordenador pode clicar em qualquer dia do calendário para editar a equipe autorizada naquela data.</p><ol class="help-steps"><li>Abra “Escala mensal”.</li><li>Clique no dia desejado.</li><li>Marque os colaboradores e informe status, jornada e observação.</li><li>Salve as alterações.</li></ol></article>
+            <article class="help-card card"><div class="help-icon"><svg class="icon icon-lg"><use href="#i-grid"/></svg></div><h3>Preencher vários dias</h3><p>O botão “Preencher período” permite aplicar uma jornada em lote, selecionando datas, dias da semana e colaboradores.</p><ol class="help-steps"><li>Defina início e fim.</li><li>Selecione os dias da semana.</li><li>Escolha os agentes.</li><li>Aplique o lançamento.</li></ol></article>
+            <article class="help-card card"><div class="help-icon"><svg class="icon icon-lg"><use href="#i-users"/></svg></div><h3>Adicionar fotos</h3><p>Na tela “Colaboradores”, edite um agente e carregue uma foto. A imagem será redimensionada e salva junto com o protótipo no navegador.</p></article>
+            <article class="help-card card"><div class="help-icon"><svg class="icon icon-lg"><use href="#i-eye"/></svg></div><h3>Consultar sem login</h3><p>O colaborador abre o sistema, escolhe o núcleo e o próprio nome. Em “Equipe completa”, vê quem está em atividade em cada dia; em “Somente eu”, consulta a própria escala, incluindo folgas, férias e observações. Nenhuma senha é solicitada.</p></article>
+            <article class="help-card card"><div class="help-icon"><svg class="icon icon-lg"><use href="#i-database"/></svg></div><h3>Compartilhar ou guardar</h3><p>Somente o administrador acessa “Dados e configurações” para exportar backup JSON, importar dados ou gerar a relação CSV do mês.</p></article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: dia -->
+  <div class="modal-backdrop" id="dayModalBackdrop" aria-hidden="true">
+    <section class="modal wide" role="dialog" aria-modal="true" aria-labelledby="dayModalTitle">
+      <div class="modal-head"><div><h3 id="dayModalTitle">Editar escala do dia</h3><p id="dayModalSubtitle"></p></div><button class="modal-close" data-close-modal="dayModalBackdrop" aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+      <div class="modal-body"><div class="employee-day-list" id="dayEmployeeList"></div></div>
+      <div class="modal-foot"><button class="btn btn-secondary" data-close-modal="dayModalBackdrop">Cancelar</button><button class="btn btn-primary editor-only" id="saveDayBtn"><svg class="icon"><use href="#i-check"/></svg>Salvar dia</button></div>
+    </section>
+  </div>
+
+  <!-- Modal: lançamento individual / detalhe -->
+  <div class="modal-backdrop" id="assignmentModalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="assignmentModalTitle">
+      <div class="modal-head"><div><h3 id="assignmentModalTitle">Detalhes da escala</h3><p id="assignmentModalSubtitle"></p></div><button class="modal-close" data-close-modal="assignmentModalBackdrop" aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+      <div class="modal-body" id="assignmentModalBody"></div>
+      <div class="modal-foot" id="assignmentModalFoot"></div>
+    </section>
+  </div>
+
+  <!-- Modal: lote -->
+  <div class="modal-backdrop" id="bulkModalBackdrop" aria-hidden="true">
+    <section class="modal wide" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
+      <div class="modal-head"><div><h3 id="bulkModalTitle">Preencher período</h3><p>Aplicar a mesma configuração a vários colaboradores e datas.</p></div><button class="modal-close" data-close-modal="bulkModalBackdrop" aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field"><label for="bulkStart">Data inicial</label><input id="bulkStart" type="date" /></div>
+          <div class="form-field"><label for="bulkEnd">Data final</label><input id="bulkEnd" type="date" /></div>
+          <div class="form-field full"><label>Dias da semana</label><div class="weekday-selector" id="bulkWeekdays"></div></div>
+          <div class="form-field"><label for="bulkStatus">Status</label><select id="bulkStatus"></select></div>
+          <div class="form-field"><label for="bulkShift">Jornada</label><input id="bulkShift" maxlength="30" /></div>
+          <div class="form-field full"><label for="bulkNote">Observação opcional</label><textarea id="bulkNote" placeholder="Ex.: plantão especial, treinamento, alteração de horário..."></textarea></div>
+          <div class="form-field full"><label>Colaboradores</label><div class="employee-check-grid" id="bulkEmployeeGrid"></div></div>
+          <div class="form-field full"><label class="check-box"><input id="bulkPreserve" type="checkbox" checked />Manter lançamentos que já existirem nas datas selecionadas</label></div>
+        </div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-secondary" data-close-modal="bulkModalBackdrop">Cancelar</button><button class="btn btn-primary" id="applyBulkBtn"><svg class="icon"><use href="#i-check"/></svg>Aplicar na escala</button></div>
+    </section>
+  </div>
+
+  <!-- Modal: colaborador -->
+  <div class="modal-backdrop" id="employeeModalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="employeeModalTitle">
+      <div class="modal-head"><div><h3 id="employeeModalTitle">Novo colaborador</h3><p>Os dados serão usados na escala da equipe atual.</p></div><button class="modal-close" data-close-modal="employeeModalBackdrop" aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+      <div class="modal-body">
+        <form id="employeeForm">
+          <input type="hidden" id="employeeId" />
+          <div class="form-field"><label>Foto do colaborador</label><div class="photo-picker"><img class="photo-preview" id="employeePhotoPreview" alt="Prévia da foto" /><div><input id="employeePhotoInput" type="file" accept="image/*" hidden /><button class="btn btn-secondary" id="chooseEmployeePhotoBtn" type="button"><svg class="icon"><use href="#i-image"/></svg>Selecionar foto</button><button class="btn btn-ghost btn-sm" id="removeEmployeePhotoBtn" type="button">Remover foto</button></div></div></div>
+          <div class="form-grid">
+            <div class="form-field full"><label for="employeeName">Nome completo</label><input id="employeeName" required maxlength="80" /></div>
+            <div class="form-field"><label for="employeeCode">Matrícula</label><input id="employeeCode" required maxlength="20" /></div>
+            <div class="form-field"><label for="employeeRole">Função</label><input id="employeeRole" value="Agente de Atendimento" maxlength="50" /></div>
+            <div class="form-field full"><label for="employeeEmail">E-mail</label><input id="employeeEmail" type="email" maxlength="100" /></div>
+            <div class="form-field"><label for="employeeShift">Jornada padrão</label><input id="employeeShift" maxlength="30" /></div>
+            <div class="form-field"><label for="employeePhone">Ramal / contato</label><input id="employeePhone" maxlength="30" /></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-foot"><button class="btn btn-secondary" data-close-modal="employeeModalBackdrop">Cancelar</button><button class="btn btn-primary" id="saveEmployeeBtn"><svg class="icon"><use href="#i-check"/></svg>Salvar colaborador</button></div>
+    </section>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'gazinEscalasApp_v1';
+      const SESSION_KEY = 'gazinEscalasSession_v2';
+      const VIEWER_KEY = 'gazinEscalasViewerEmployee_v1';
+      const VIEWER_SCOPE_KEY = 'gazinEscalasViewerScope_v1';
+      const WEEKDAY_NAMES = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+      const WEEKDAY_SHORT = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+      const ACTIVE_STATUSES = new Set(['work','home','oncall','training']);
+      const STATUS = {
+        work: { label: 'Trabalho', short: 'TR', className: 'st-work' },
+        home: { label: 'Home office', short: 'HO', className: 'st-home' },
+        oncall: { label: 'Plantão', short: 'PL', className: 'st-oncall' },
+        training: { label: 'Treinamento', short: 'TN', className: 'st-training' },
+        off: { label: 'Folga', short: 'FO', className: 'st-off' },
+        vacation: { label: 'Férias', short: 'FE', className: 'st-vacation' },
+        bank: { label: 'Banco de horas', short: 'BH', className: 'st-bank' }
+      };
+
+      let state = loadState();
+      let session = loadSession();
+      let viewDate = startOfMonth(new Date());
+      let selectedDayISO = null;
+      let editingAssignment = null;
+      let employeePhotoDraft = null;
+
+      const $ = (id) => document.getElementById(id);
+      const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+      const icon = (name, cls = '') => `<svg class="icon ${cls}"><use href="#i-${name}"/></svg>`;
+      const esc = (value) => String(value ?? '').replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
+      const normalize = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+
+      function createDemoState() {
+        const teams = [
+          { id: 'assistencia', name: 'Gazin Assistência', coordinator: 'Mariana Costa' },
+          { id: 'gazin-com', name: 'Gazin.com', coordinator: 'Carlos Eduardo' },
+          { id: 'gazin-bank', name: 'GazinBank', coordinator: 'Fernanda Lopes' }
+        ];
+        const employees = [
+          { id:'emp-ana', teamId:'assistencia', name:'Ana Paula Martins', code:'10427', role:'Agente de Atendimento', email:'ana.martins@gazin.com.br', phone:'Ramal 312', defaultShift:'08:00 - 17:20', photo:null, color:'#0b6be7' },
+          { id:'emp-joao', teamId:'assistencia', name:'João Victor Santos', code:'10816', role:'Agente de Atendimento', email:'joao.santos@gazin.com.br', phone:'Ramal 318', defaultShift:'09:00 - 18:20', photo:null, color:'#7754d8' },
+          { id:'emp-camila', teamId:'assistencia', name:'Camila Rodrigues', code:'10954', role:'Agente de Atendimento', email:'camila.rodrigues@gazin.com.br', phone:'Ramal 327', defaultShift:'10:00 - 19:20', photo:null, color:'#087f9b' },
+          { id:'emp-lucas', teamId:'assistencia', name:'Lucas Almeida', code:'11102', role:'Agente de Atendimento', email:'lucas.almeida@gazin.com.br', phone:'Ramal 329', defaultShift:'08:00 - 17:20', photo:null, color:'#d47b05' },
+          { id:'emp-beatriz', teamId:'gazin-com', name:'Beatriz Souza', code:'10718', role:'Agente de E-commerce', email:'beatriz.souza@gazin.com.br', phone:'Ramal 401', defaultShift:'08:00 - 17:20', photo:null, color:'#cf2d3a' },
+          { id:'emp-rafael', teamId:'gazin-com', name:'Rafael Lima', code:'11230', role:'Agente de E-commerce', email:'rafael.lima@gazin.com.br', phone:'Ramal 405', defaultShift:'09:00 - 18:20', photo:null, color:'#168b5a' },
+          { id:'emp-bruna', teamId:'gazin-com', name:'Bruna Ferreira', code:'11347', role:'Agente de E-commerce', email:'bruna.ferreira@gazin.com.br', phone:'Ramal 409', defaultShift:'10:00 - 19:20', photo:null, color:'#0758bd' },
+          { id:'emp-pedro', teamId:'gazin-bank', name:'Pedro Henrique Alves', code:'10631', role:'Agente GazinBank', email:'pedro.alves@gazin.com.br', phone:'Ramal 521', defaultShift:'08:00 - 17:20', photo:null, color:'#9a5a15' },
+          { id:'emp-juliana', teamId:'gazin-bank', name:'Juliana Ribeiro', code:'11027', role:'Agente GazinBank', email:'juliana.ribeiro@gazin.com.br', phone:'Ramal 526', defaultShift:'09:00 - 18:20', photo:null, color:'#b7438e' },
+          { id:'emp-thiago', teamId:'gazin-bank', name:'Thiago Oliveira', code:'11402', role:'Agente GazinBank', email:'thiago.oliveira@gazin.com.br', phone:'Ramal 529', defaultShift:'10:00 - 19:20', photo:null, color:'#49647f' }
+        ];
+        const users = [
+          { id:'usr-admin', name:'Administrador Gazin', username:'admin', password:'1234', role:'admin', teamId:null, active:true },
+          { id:'usr-coord-assistencia', name:'Mariana Costa', username:'mariana.costa', password:'1234', role:'coordinator', teamId:'assistencia', active:true },
+          { id:'usr-coord-gazin-com', name:'Carlos Eduardo', username:'carlos.eduardo', password:'1234', role:'coordinator', teamId:'gazin-com', active:true },
+          { id:'usr-coord-gazin-bank', name:'Fernanda Lopes', username:'fernanda.lopes', password:'1234', role:'coordinator', teamId:'gazin-bank', active:true }
+        ];
+        const demo = {
+          version: 4,
+          settings: { systemName:'Gazin Escalas', department:'Atendimento ao Cliente', defaultShift:'08:00 - 17:20', logo:null },
+          teams,
+          users,
+          employees,
+          schedules: {}
+        };
+        const current = startOfMonth(new Date());
+        seedMonth(demo, current);
+        seedMonth(demo, addMonths(current, 1));
+        return demo;
+      }
+
+      function seedMonth(target, monthDate) {
+        const year = monthDate.getFullYear();
+        const month = monthDate.getMonth();
+        const days = daysInMonth(monthDate);
+        const byTeam = Object.fromEntries(target.teams.map(t => [t.id, target.employees.filter(e => e.teamId === t.id)]));
+        for (let d = 1; d <= days; d++) {
+          const date = new Date(year, month, d);
+          const dow = date.getDay();
+          const key = toISO(date);
+          target.schedules[key] ||= {};
+          target.teams.forEach((team, teamIndex) => {
+            byTeam[team.id].forEach((employee, employeeIndex) => {
+              let status = 'work';
+              let shift = employee.defaultShift;
+              let note = '';
+              if (dow === 0) status = ((d + employeeIndex + teamIndex) % 7 === 0) ? 'oncall' : 'off';
+              if (dow === 6) status = ((d + employeeIndex + teamIndex) % 3 === 0) ? 'oncall' : 'off';
+              if (dow === 3 && employeeIndex === 0) status = 'home';
+              if (d === 10 + teamIndex && employeeIndex === 1 && dow !== 0) { status = 'training'; note = 'Treinamento interno das 14h às 16h.'; }
+              if (team.id === 'gazin-com' && employee.id === 'emp-rafael' && d >= 15 && d <= 19) { status = 'vacation'; shift = ''; note = 'Período de férias programado.'; }
+              if (team.id === 'gazin-bank' && employee.id === 'emp-juliana' && d === 8) { status = 'off'; shift = ''; note = 'Folga programada.'; }
+              if (team.id === 'assistencia' && employee.id === 'emp-camila' && d === 24) { note = 'Apoio ao treinamento de novos colaboradores.'; }
+              if (status === 'off' || status === 'vacation' || status === 'bank') shift = '';
+              target.schedules[key][employee.id] = { status, shift, note };
+            });
+          });
+        }
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDemoState();
+          const parsed = JSON.parse(raw);
+          if (!validateState(parsed)) throw new Error('Estrutura inválida');
+          return migrateState(parsed);
+        } catch (error) {
+          console.warn('Falha ao carregar dados locais:', error);
+          return createDemoState();
+        }
+      }
+
+      function validateState(data) {
+        return data && typeof data === 'object' && Array.isArray(data.teams) && Array.isArray(data.employees) && data.schedules && data.settings;
+      }
+
+      function migrateState(data) {
+        Object.values(data.schedules || {}).forEach(day => {
+          Object.values(day || {}).forEach(item => {
+            if (!item || typeof item !== 'object') return;
+            if (item.status === 'leave') {
+              item.status = 'off';
+              item.shift = '';
+            }
+          });
+        });
+        data.teams = Array.isArray(data.teams) ? data.teams : [];
+        data.teams.forEach(team => {
+          if (!team.coordinator) team.coordinator = team.coordinator || 'Coordenador';
+        });
+        if (!Array.isArray(data.users) || !data.users.length) data.users = defaultAccessUsers(data.teams);
+        data.settings ||= {};
+        delete data.settings.supervisorPassword;
+        delete data.settings.coordinatorPassword;
+        data.version = 4;
+        return data;
+      }
+
+      function defaultAccessUsers(teams) {
+        const defaults = [{ id:'usr-admin', name:'Administrador Gazin', username:'admin', password:'1234', role:'admin', teamId:null, active:true }];
+        const knownUsernames = { 'assistencia':'mariana.costa', 'gazin-com':'carlos.eduardo', 'gazin-bank':'fernanda.lopes' };
+        teams.forEach((team,index) => defaults.push({
+          id:`usr-coord-${team.id}`,
+          name:team.coordinator || `Coordenador ${team.name}`,
+          username:knownUsernames[team.id] || `coordenador.${index+1}`,
+          password:'1234',
+          role:'coordinator',
+          teamId:team.id,
+          active:true
+        }));
+        return defaults;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          updateStorageMeter();
+        } catch (error) {
+          toast('Não foi possível salvar', 'O navegador pode ter atingido o limite de armazenamento. Tente usar fotos menores ou exportar um backup.', 'error');
+          console.error(error);
+        }
+      }
+
+      function loadSession() {
+        try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null'); } catch { return null; }
+      }
+      function saveSession() { try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (error) { console.warn('Sessão não pôde ser persistida:', error); } }
+      function clearSession() { try { sessionStorage.removeItem(SESSION_KEY); } catch (error) { console.warn('Sessão não pôde ser removida:', error); } session = null; }
+
+      function startOfMonth(date) { return new Date(date.getFullYear(), date.getMonth(), 1); }
+      function addMonths(date, amount) { return new Date(date.getFullYear(), date.getMonth() + amount, 1); }
+      function daysInMonth(date) { return new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate(); }
+      function toISO(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth()+1).padStart(2,'0');
+        const d = String(date.getDate()).padStart(2,'0');
+        return `${y}-${m}-${d}`;
+      }
+      function fromISO(iso) {
+        const [y,m,d] = String(iso).split('-').map(Number);
+        return new Date(y, (m || 1)-1, d || 1);
+      }
+      function formatMonth(date) { return new Intl.DateTimeFormat('pt-BR',{month:'long',year:'numeric'}).format(date); }
+      function formatDateLong(date) { return new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}).format(date); }
+      function capitalize(text) { return text ? text.charAt(0).toUpperCase() + text.slice(1) : ''; }
+      function sameDay(a,b) { return a.getFullYear()===b.getFullYear() && a.getMonth()===b.getMonth() && a.getDate()===b.getDate(); }
+      function getTeam(id) { return state.teams.find(t => t.id === id); }
+      function getEmployee(id) { return state.employees.find(e => e.id === id); }
+      function getUser(id) { return state.users?.find(user => user.id === id); }
+      function currentUser() { return getUser(session?.userId); }
+      function isViewer() { return session?.role === 'viewer'; }
+      function isAdmin() { return session?.role === 'admin'; }
+      function isCoordinator() { return session?.role === 'coordinator'; }
+      function canEdit() { return isAdmin() || isCoordinator(); }
+      function viewerScope() { return session?.viewScope === 'mine' ? 'mine' : 'team'; }
+      function isViewerTeamMode() { return isViewer() && viewerScope() === 'team'; }
+      function isViewerPersonalMode() { return isViewer() && viewerScope() === 'mine'; }
+      function canAccessEmployee(employee) {
+        if (!employee) return false;
+        if (isViewer()) {
+          const sameTeam = employee.teamId === session?.teamId;
+          return sameTeam && (isViewerTeamMode() || employee.id === session?.employeeId);
+        }
+        if (canEdit()) return employee.teamId === session?.teamId;
+        return false;
+      }
+      function currentTeamEmployees() {
+        if (!session) return [];
+        const teamEmployees = state.employees.filter(e => e.teamId === session.teamId).sort((a,b) => a.name.localeCompare(b.name,'pt-BR'));
+        if (isViewerPersonalMode()) {
+          const employee = getEmployee(session.employeeId);
+          return employee && employee.teamId === session.teamId ? [employee] : [];
+        }
+        return teamEmployees;
+      }
+      function teamAllEmployees() { return state.employees.filter(e => e.teamId === session?.teamId).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')); }
+      function assignment(dateISO, employeeId) { return state.schedules?.[dateISO]?.[employeeId] || null; }
+      function coordinatorName(teamId) { return getTeam(teamId)?.coordinator || 'Coordenador'; }
+      function avatarData(name, color = '#0b6be7') {
+        const initials = String(name || 'U').trim().split(/\s+/).slice(0,2).map(p => p[0] || '').join('').toUpperCase();
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><defs><linearGradient id="g" x1="0" x2="1" y1="0" y2="1"><stop stop-color="${color}"/><stop offset="1" stop-color="#05275f"/></linearGradient></defs><rect width="96" height="96" rx="48" fill="url(#g)"/><circle cx="76" cy="20" r="13" fill="#e5252a" opacity=".92"/><text x="48" y="58" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="white">${initials}</text></svg>`;
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+      }
+      function employeePhoto(emp) { return emp?.photo && /^data:image\//.test(emp.photo) ? emp.photo : avatarData(emp?.name, emp?.color); }
+      function sessionAvatar() {
+        if (isViewer()) return employeePhoto(getEmployee(session.employeeId));
+        return avatarData(currentUser()?.name || (isAdmin() ? 'Administrador' : coordinatorName(session?.teamId)), '#2b82f0');
+      }
+
+      function rememberedViewerEmployee() {
+        try { return localStorage.getItem(VIEWER_KEY); } catch { return null; }
+      }
+
+      function rememberedViewerScope() {
+        try { return localStorage.getItem(VIEWER_SCOPE_KEY) === 'mine' ? 'mine' : 'team'; } catch { return 'team'; }
+      }
+
+      function createViewerSession(preferredEmployeeId = null, preferredTeamId = null, preferredScope = null) {
+        const remembered = rememberedViewerEmployee();
+        let employee = getEmployee(preferredEmployeeId) || getEmployee(remembered);
+        if (!employee && preferredTeamId) employee = state.employees.find(item => item.teamId === preferredTeamId);
+        if (!employee) employee = state.employees[0] || null;
+        const scope = preferredScope === 'mine' || preferredScope === 'team' ? preferredScope : rememberedViewerScope();
+        return { role:'viewer', employeeId:employee?.id || null, teamId:employee?.teamId || preferredTeamId || state.teams[0]?.id || null, viewScope:scope };
+      }
+
+      function persistViewerSelection(employeeId) {
+        try {
+          if (employeeId) localStorage.setItem(VIEWER_KEY, employeeId);
+          else localStorage.removeItem(VIEWER_KEY);
+        } catch (error) { console.warn('Preferência de visualização não pôde ser salva:', error); }
+      }
+
+      function persistViewerScope(scope) {
+        try { localStorage.setItem(VIEWER_SCOPE_KEY, scope === 'mine' ? 'mine' : 'team'); }
+        catch (error) { console.warn('Filtro de visualização não pôde ser salvo:', error); }
+      }
+
+      function syncViewerScopeButtons() {
+        const scope = isViewer() ? viewerScope() : rememberedViewerScope();
+        $$('[data-viewer-scope]').forEach(button => {
+          const active = button.dataset.viewerScope === scope;
+          button.classList.toggle('active', active);
+          button.setAttribute('aria-pressed', String(active));
+        });
+      }
+
+      function populateSelectors() {
+        const teamOptions = state.teams.map(team => `<option value="${esc(team.id)}">${esc(team.name)}</option>`).join('');
+        $('viewerTeamSelect').innerHTML = teamOptions;
+        $('adminTeamSelect').innerHTML = teamOptions;
+
+        const viewerEmployee = isViewer() ? getEmployee(session.employeeId) : getEmployee(rememberedViewerEmployee());
+        const viewerTeamId = viewerEmployee?.teamId || (isViewer() ? session.teamId : null) || state.teams[0]?.id || '';
+        $('viewerTeamSelect').value = viewerTeamId;
+        populateViewerEmployees(viewerTeamId, viewerEmployee?.id);
+        syncViewerScopeButtons();
+
+        if (isAdmin() && getTeam(session.teamId)) $('adminTeamSelect').value = session.teamId;
+      }
+
+      function populateViewerEmployees(teamId, preferredEmployeeId = null) {
+        const employees = state.employees.filter(employee => employee.teamId === teamId).sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+        $('viewerEmployeeSelect').innerHTML = employees.length
+          ? employees.map(employee => `<option value="${esc(employee.id)}">${esc(employee.name)} · ${esc(employee.code)}</option>`).join('')
+          : '<option value="">Nenhum colaborador cadastrado</option>';
+        const selected = employees.some(employee => employee.id === preferredEmployeeId) ? preferredEmployeeId : employees[0]?.id || '';
+        $('viewerEmployeeSelect').value = selected;
+        return selected;
+      }
+
+      function initialize() {
+        bindEvents();
+        buildStatusOptions();
+        buildBulkWeekdays();
+        if (!session || !isSessionValid(session) || isViewer()) session = createViewerSession();
+        populateSelectors();
+        enterApp(false);
+      }
+
+      function isSessionValid(s) {
+        if (!s || !['viewer','admin','coordinator'].includes(s.role)) return false;
+        if (s.role === 'viewer') return !!getEmployee(s.employeeId);
+        const user = getUser(s.userId);
+        if (!user || user.active === false || user.role !== s.role) return false;
+        if (s.role === 'coordinator') return !!getTeam(user.teamId) && s.teamId === user.teamId;
+        return !!getTeam(s.teamId || state.teams[0]?.id);
+      }
+
+      function showLogin() {
+        $('loginScreen').hidden = false;
+        $('appShell').hidden = true;
+        $('accessLogin').value = '';
+        $('accessPassword').value = '';
+        $('restrictedLoginError').textContent = '';
+        setTimeout(() => $('accessLogin').focus(), 80);
+      }
+
+      function closeRestrictedLogin() {
+        $('loginScreen').hidden = true;
+        $('appShell').hidden = false;
+      }
+
+      function enterViewer(employeeId = null, teamId = null, navigateToCalendar = true, preferredScope = null) {
+        const scope = preferredScope === 'mine' || preferredScope === 'team'
+          ? preferredScope
+          : (isViewer() ? viewerScope() : rememberedViewerScope());
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (error) { console.warn(error); }
+        session = createViewerSession(employeeId, teamId, scope);
+        persistViewerSelection(session.employeeId);
+        persistViewerScope(session.viewScope);
+        populateSelectors();
+        $('loginScreen').hidden = true;
+        $('appShell').hidden = false;
+        applyRoleVisibility();
+        applyBranding();
+        renderAll();
+        if (navigateToCalendar) navigate('calendar');
+      }
+
+      function enterApp(persist = true) {
+        if (persist && canEdit()) saveSession();
+        $('loginScreen').hidden = true;
+        $('appShell').hidden = false;
+        populateSelectors();
+        applyRoleVisibility();
+        applyBranding();
+        renderAll();
+        navigate('calendar');
+      }
+
+      function applyRoleVisibility() {
+        const editor = canEdit();
+        const admin = isAdmin();
+        const viewer = isViewer();
+        $$('.editor-only').forEach(el => el.hidden = !editor);
+        $$('.admin-only').forEach(el => el.hidden = !admin);
+        $$('.viewer-only').forEach(el => el.hidden = !viewer);
+
+        const employee = getEmployee(session?.employeeId);
+        const user = currentUser();
+        const teamName = getTeam(session?.teamId)?.name || '';
+        if (viewer) {
+          const teamMode = isViewerTeamMode();
+          $('sidebarUserName').textContent = employee?.name || 'Colaborador';
+          $('sidebarUserRole').textContent = teamMode ? 'Visualização da equipe · somente leitura' : `${employee?.role || 'Colaborador'} · somente leitura`;
+          $('topbarRoleBadge').innerHTML = teamMode ? `${icon('users')}Equipe completa · sem login` : `${icon('eye')}Somente eu · sem login`;
+          $('calendarHeroTitle').textContent = teamMode ? `Escala da equipe · ${teamName}` : (employee ? `Escala de ${employee.name}` : 'Minha escala mensal');
+          $('calendarHeroSubtitle').textContent = teamMode
+            ? 'Veja os colaboradores em atividade em cada dia. Use “Somente eu” para consultar também suas folgas, férias e observações.'
+            : (employee ? `${teamName} · consulte dias de trabalho, horários, folgas, férias e observações.` : 'Selecione o seu nome para consultar a escala.');
+          $('sessionActionBtn').innerHTML = `${icon('lock')}<span id="sessionActionLabel">Área restrita</span>`;
+        } else if (admin) {
+          $('sidebarUserName').textContent = user?.name || 'Administrador';
+          $('sidebarUserRole').textContent = `Administrador · ${teamName}`;
+          $('topbarRoleBadge').innerHTML = `${icon('lock')}Administrador`;
+          $('calendarHeroTitle').textContent = `Escala mensal · ${teamName}`;
+          $('calendarHeroSubtitle').textContent = 'Administre colaboradores e escalas de todos os núcleos.';
+          $('sessionActionBtn').innerHTML = `${icon('logout')}<span id="sessionActionLabel">Sair da área restrita</span>`;
+        } else {
+          $('sidebarUserName').textContent = user?.name || coordinatorName(session?.teamId);
+          $('sidebarUserRole').textContent = `Coordenador · ${teamName}`;
+          $('topbarRoleBadge').innerHTML = `${icon('lock')}Coordenador`;
+          $('calendarHeroTitle').textContent = `Escala mensal · ${teamName}`;
+          $('calendarHeroSubtitle').textContent = 'Edite somente os colaboradores e a escala do seu núcleo.';
+          $('sessionActionBtn').innerHTML = `${icon('logout')}<span id="sessionActionLabel">Sair da área restrita</span>`;
+        }
+        $('sidebarUserAvatar').src = sessionAvatar();
+        syncViewerScopeButtons();
+        if (admin && getTeam(session.teamId)) $('adminTeamSelect').value = session.teamId;
+      }
+
+      function applyBranding() {
+        const name = state.settings.systemName || 'Gazin Escalas';
+        const dep = state.settings.department || 'Atendimento ao Cliente';
+        $('sidebarBrandName').textContent = name;
+        $('sidebarDepartment').textContent = dep;
+        $('topbarBreadcrumb').textContent = `Departamento de ${dep}`;
+        document.title = `${name} | ${dep}`;
+        const mark = $('sidebarBrandMark');
+        if (state.settings.logo && /^data:image\//.test(state.settings.logo)) {
+          mark.style.background = '#fff';
+          mark.innerHTML = `<img alt="Logo" src="${state.settings.logo}" style="width:100%;height:100%;object-fit:contain;padding:5px">`;
+        } else {
+          mark.innerHTML = '';
+          mark.removeAttribute('style');
+        }
+      }
+
+      function renderAll() {
+        renderCalendar();
+        renderMatrix();
+        renderEmployees();
+        renderSettings();
+        renderLegends();
+      }
+
+      function renderCalendar() {
+        $('monthTitleBtn').textContent = capitalize(formatMonth(viewDate));
+        $('monthPicker').value = `${viewDate.getFullYear()}-${String(viewDate.getMonth()+1).padStart(2,'0')}`;
+        const grid = $('calendarGrid');
+        const first = startOfMonth(viewDate);
+        const offset = (first.getDay() + 6) % 7;
+        const start = new Date(first.getFullYear(), first.getMonth(), 1 - offset);
+        const cellCount = Math.max(35, Math.ceil((offset + daysInMonth(viewDate)) / 7) * 7);
+        const search = normalize($('calendarSearch').value);
+        const showAbsences = $('showAbsencesToggle').checked;
+        const viewerTeamMode = isViewerTeamMode();
+        const viewerPersonalMode = isViewerPersonalMode();
+        let html = '';
+        for (let i=0; i<cellCount; i++) {
+          const date = new Date(start.getFullYear(), start.getMonth(), start.getDate()+i);
+          const iso = toISO(date);
+          const outside = date.getMonth() !== viewDate.getMonth();
+          const weekend = date.getDay() === 0 || date.getDay() === 6;
+          const entries = currentTeamEmployees()
+            .filter(emp => !search || normalize(`${emp.name} ${emp.code}`).includes(search))
+            .map(emp => ({ emp, item: assignment(iso, emp.id) }))
+            .filter(x => x.item && (viewerPersonalMode || (viewerTeamMode ? ACTIVE_STATUSES.has(x.item.status) : (showAbsences || ACTIVE_STATUSES.has(x.item.status)))));
+          const max = viewerPersonalMode ? 1 : 5;
+          const visible = entries.slice(0,max);
+          const chips = visible.map(({emp,item}) => scheduleChip(emp,item,iso)).join('');
+          const more = entries.length > max ? `<button class="more-chip" data-open-day="${iso}">+${entries.length-max} colaboradores</button>` : '';
+          const emptyText = viewerPersonalMode ? 'Sem escala cadastrada' : (viewerTeamMode ? 'Ninguém em atividade' : 'Nenhum colaborador exibido');
+          html += `<article class="day-cell ${outside?'outside':''} ${weekend?'weekend':''} ${sameDay(date,new Date())?'today':''}" data-date="${iso}" data-outside="${outside}">
+            <div class="day-head"><span class="day-number">${date.getDate()}</span>${canEdit()?`<button class="day-add" data-open-day="${iso}" aria-label="Editar ${esc(formatDateLong(date))}">${icon('plus')}</button>`:''}</div>
+            <div class="schedule-list">${chips}${more}${entries.length===0?`<div class="day-empty">${emptyText}</div>`:''}</div>
+          </article>`;
+        }
+        grid.innerHTML = html;
+        renderCalendarKpis();
+      }
+
+      function scheduleChip(emp,item,iso) {
+        const cfg = STATUS[item.status] || STATUS.work;
+        const meta = item.shift || cfg.label;
+        return `<button class="schedule-chip ${cfg.className}" data-assignment-date="${iso}" data-assignment-employee="${esc(emp.id)}" title="${esc(`${emp.name} — ${cfg.label}${item.shift?` — ${item.shift}`:''}${item.note?` — ${item.note}`:''}`)}">
+          <img class="avatar" src="${employeePhoto(emp)}" alt="" />
+          <span class="chip-main"><span class="chip-name">${esc(firstName(emp.name))}</span><span class="chip-meta"><span class="status-dot"></span><span class="chip-time">${esc(meta)}</span>${item.note?`<span class="note-indicator">${icon('note')}</span>`:''}</span></span>
+        </button>`;
+      }
+
+      function firstName(name) { return String(name||'').trim().split(/\s+/)[0] || 'Colaborador'; }
+
+      function renderCalendarKpis() {
+        const y = viewDate.getFullYear(), m = viewDate.getMonth();
+        const employees = currentTeamEmployees();
+        let active = 0, off = 0, notes = 0;
+        const coveredDays = new Set();
+        for (let d=1; d<=daysInMonth(viewDate); d++) {
+          const iso = toISO(new Date(y,m,d));
+          employees.forEach(emp => {
+            const item = assignment(iso,emp.id);
+            if (!item) return;
+            if (ACTIVE_STATUSES.has(item.status)) { active++; coveredDays.add(iso); }
+            if (item.status === 'off') off++;
+            if (item.note) notes++;
+          });
+        }
+        const cards = [
+          ['users',isViewerPersonalMode()?'Perfil':'Colaboradores',isViewerPersonalMode()?1:employees.length],
+          ['calendar','Dias com cobertura',coveredDays.size],
+          ['briefcase','Jornadas escaladas',active],
+          ['clock','Folgas registradas',off],
+          ['note','Observações',notes]
+        ];
+        $('calendarKpis').innerHTML = cards.map(([ico,label,value])=>`<article class="kpi-card card"><div><small>${esc(label)}</small><strong>${esc(value)}</strong></div><div class="kpi-icon">${icon(ico,'icon-lg')}</div></article>`).join('');
+      }
+
+      function renderLegends() {
+        const html = Object.entries(STATUS).map(([key,cfg])=>`<span class="legend-item ${cfg.className}"><span class="status-dot"></span>${esc(cfg.label)}</span>`).join('');
+        $('statusLegend').innerHTML = html;
+        $('matrixLegend').innerHTML = html;
+      }
+
+      function renderMatrix() {
+        $('matrixMonthTitle').textContent = capitalize(formatMonth(viewDate));
+        const search = normalize($('matrixSearch').value);
+        const employees = currentTeamEmployees().filter(e => !search || normalize(`${e.name} ${e.code}`).includes(search));
+        const days = daysInMonth(viewDate);
+        let head = '<thead><tr><th class="employee-col">Colaborador</th>';
+        for (let d=1; d<=days; d++) {
+          const date = new Date(viewDate.getFullYear(),viewDate.getMonth(),d);
+          head += `<th><div class="day-head-mini"><strong>${d}</strong><span>${WEEKDAY_SHORT[date.getDay()]}</span></div></th>`;
+        }
+        head += '</tr></thead>';
+        let body = '<tbody>';
+        employees.forEach(emp => {
+          body += `<tr><th class="employee-col"><div class="matrix-employee"><img class="avatar" src="${employeePhoto(emp)}" alt=""><div><strong>${esc(emp.name)}</strong><span>${esc(emp.defaultShift || 'Sem jornada padrão')}</span></div></div></th>`;
+          for (let d=1; d<=days; d++) {
+            const date = new Date(viewDate.getFullYear(),viewDate.getMonth(),d);
+            const iso = toISO(date);
+            const item = assignment(iso,emp.id);
+            const weekend = date.getDay()===0 || date.getDay()===6;
+            if (item) {
+              const cfg = STATUS[item.status] || STATUS.work;
+              body += `<td class="matrix-cell ${weekend?'weekend':''}"><button class="matrix-status ${cfg.className}" data-assignment-date="${iso}" data-assignment-employee="${esc(emp.id)}" title="${esc(`${cfg.label}${item.shift?` · ${item.shift}`:''}${item.note?` · ${item.note}`:''}`)}">${cfg.short}</button></td>`;
+            } else {
+              body += `<td class="matrix-cell ${weekend?'weekend':''}"><button class="matrix-empty" data-assignment-date="${iso}" data-assignment-employee="${esc(emp.id)}" aria-label="Sem escala">${canEdit()?'+':'—'}</button></td>`;
+            }
+          }
+          body += '</tr>';
+        });
+        body += '</tbody>';
+        $('matrixTable').innerHTML = head + body;
+      }
+
+      function renderEmployees() {
+        if (!session || !canEdit()) return;
+        const term = normalize($('employeeSearch').value);
+        const employees = teamAllEmployees().filter(e => !term || normalize(`${e.name} ${e.code} ${e.email}`).includes(term));
+        $('employeeCountBadge').innerHTML = `${icon('users')}${employees.length} colaborador${employees.length===1?'':'es'}`;
+        if (!employees.length) {
+          $('employeeGrid').innerHTML = `<div class="empty-state card" style="grid-column:1/-1"><div class="empty-icon">${icon('users','icon-lg')}</div><h3>Nenhum colaborador encontrado</h3><p>Ajuste a busca ou cadastre um novo colaborador.</p></div>`;
+          return;
+        }
+        $('employeeGrid').innerHTML = employees.map(emp => `<article class="employee-card card">
+          <div class="employee-top"><img class="avatar" src="${employeePhoto(emp)}" alt="Foto de ${esc(emp.name)}"><div class="employee-info"><h3>${esc(emp.name)}</h3><p>${esc(emp.role || 'Agente de Atendimento')} · ${esc(emp.code)}</p></div></div>
+          <div class="employee-meta"><div><span>Jornada padrão</span><strong>${esc(emp.defaultShift || 'Não informada')}</strong></div><div><span>Contato</span><strong>${esc(emp.phone || 'Não informado')}</strong></div></div>
+          <div class="employee-actions"><button class="btn btn-secondary btn-sm" data-edit-employee="${esc(emp.id)}">${icon('edit')}Editar</button><button class="btn btn-danger btn-sm" data-delete-employee="${esc(emp.id)}">${icon('trash')}Excluir</button></div>
+        </article>`).join('');
+      }
+
+      function renderSettings() {
+        if (!session || !isAdmin()) return;
+        $('settingSystemName').value = state.settings.systemName || '';
+        $('settingDepartment').value = state.settings.department || '';
+        $('settingDefaultShift').value = state.settings.defaultShift || '08:00 - 17:20';
+        $('logoPreview').innerHTML = state.settings.logo && /^data:image\//.test(state.settings.logo)
+          ? `<img src="${state.settings.logo}" alt="Logo atual">`
+          : `<div class="brand-mark" aria-hidden="true"></div>`;
+        $('accessAccountList').innerHTML = (state.users || []).filter(user => user.active !== false).map(user => {
+          const permission = user.role === 'admin' ? 'Todos os núcleos' : (getTeam(user.teamId)?.name || 'Núcleo não definido');
+          const roleLabel = user.role === 'admin' ? 'Administrador' : 'Coordenador';
+          return `<div class="action-row"><div><strong>${esc(user.name)}</strong><span>${esc(roleLabel)} · ${esc(permission)}</span></div><span class="role-badge">${icon(user.role === 'admin' ? 'lock' : 'users')}${esc(user.username)}</span></div>`;
+        }).join('');
+        updateStorageMeter();
+      }
+
+      function updateStorageMeter() {
+        const bytes = new Blob([JSON.stringify(state)]).size;
+        const kb = bytes / 1024;
+        const percent = Math.min(100, (bytes / (5 * 1024 * 1024)) * 100);
+        if ($('storageBar')) $('storageBar').style.width = `${percent}%`;
+        if ($('storageUsed')) $('storageUsed').textContent = `${kb < 1024 ? kb.toFixed(1)+' KB' : (kb/1024).toFixed(2)+' MB'} usados`;
+      }
+
+      function navigate(page) {
+        if (isViewer() && ['employees','data'].includes(page)) page = 'calendar';
+        if (!isAdmin() && page === 'data') page = 'calendar';
+        $$('.page').forEach(p => p.classList.toggle('active', p.id === `page-${page}`));
+        $$('.nav-btn[data-page]').forEach(btn => btn.classList.toggle('active', btn.dataset.page === page));
+        const titles = {calendar:'Escala mensal',matrix:'Grade da equipe',employees:'Colaboradores',data:'Dados e configurações',help:'Como utilizar'};
+        $('topbarPageTitle').textContent = titles[page] || 'Gazin Escalas';
+        closeSidebar();
+        if (page === 'calendar') renderCalendar();
+        if (page === 'matrix') renderMatrix();
+        if (page === 'employees') renderEmployees();
+        if (page === 'data') renderSettings();
+      }
+
+      function buildStatusOptions() {
+        const options = Object.entries(STATUS).map(([value,cfg]) => `<option value="${value}">${esc(cfg.label)}</option>`).join('');
+        $('bulkStatus').innerHTML = options;
+      }
+
+      function buildBulkWeekdays() {
+        const ordered = [1,2,3,4,5,6,0];
+        $('bulkWeekdays').innerHTML = ordered.map(d => `<label><input type="checkbox" value="${d}" ${d>=1&&d<=5?'checked':''}><span>${WEEKDAY_SHORT[d]}</span></label>`).join('');
+      }
+
+      function openDayModal(iso) {
+        const date = fromISO(iso);
+        if (date.getMonth() !== viewDate.getMonth() || date.getFullYear() !== viewDate.getFullYear()) {
+          viewDate = startOfMonth(date);
+          renderCalendar();
+          renderMatrix();
+        }
+        selectedDayISO = iso;
+        $('dayModalTitle').textContent = canEdit() ? 'Editar escala do dia' : (isViewerTeamMode() ? 'Equipe em atividade' : 'Minha escala do dia');
+        $('dayModalSubtitle').textContent = capitalize(formatDateLong(date));
+        const closeButton = $('dayModalBackdrop').querySelector('.modal-foot .btn-secondary');
+        if (closeButton) closeButton.textContent = canEdit() ? 'Cancelar' : 'Fechar';
+
+        if (isViewer()) {
+          const personalMode = isViewerPersonalMode();
+          const entries = currentTeamEmployees()
+            .map(emp => ({ emp, item: assignment(iso, emp.id) }))
+            .filter(({ item }) => item && (personalMode || ACTIVE_STATUSES.has(item.status)));
+
+          if (!entries.length) {
+            const title = personalMode ? 'Sem escala cadastrada' : 'Nenhum colaborador em atividade';
+            const message = personalMode
+              ? 'Não há lançamento para a sua escala nesta data.'
+              : 'Nenhum membro da equipe está marcado como trabalho, home office, plantão ou treinamento nesta data.';
+            $('dayEmployeeList').innerHTML = `<div class="empty-state card"><div class="empty-icon">${icon('calendar','icon-lg')}</div><h3>${title}</h3><p>${message}</p></div>`;
+          } else {
+            const summary = personalMode ? '' : `<div class="viewer-day-summary">${icon('users')}<strong>${entries.length} colaborador${entries.length === 1 ? '' : 'es'} em atividade</strong></div>`;
+            const cards = entries.map(({ emp, item }) => {
+              const cfg = STATUS[item.status] || STATUS.work;
+              return `<article class="viewer-day-card">
+                <div class="detail-profile"><img class="avatar lg" src="${employeePhoto(emp)}" alt="Foto de ${esc(emp.name)}"><div><h4>${esc(emp.name)}</h4><p>${esc(emp.role || 'Colaborador')} · ${esc(getTeam(emp.teamId)?.name || '')}</p></div></div>
+                <div class="detail-grid"><div class="detail-item"><span>Status</span><strong><span class="status-badge ${cfg.className}"><span class="status-dot"></span>${esc(cfg.label)}</span></strong></div><div class="detail-item"><span>Jornada</span><strong>${esc(item.shift || 'Não se aplica')}</strong></div></div>
+                ${item.note ? `<div class="detail-note"><strong>Observação do dia</strong><br>${esc(item.note)}</div>` : ''}
+              </article>`;
+            }).join('');
+            $('dayEmployeeList').innerHTML = `${summary}<div class="viewer-day-list">${cards}</div>`;
+          }
+          openModal('dayModalBackdrop');
+          return;
+        }
+
+        const employees = teamAllEmployees();
+        $('dayEmployeeList').innerHTML = employees.map(emp => {
+          const item = assignment(iso,emp.id);
+          const active = !!item;
+          const status = item?.status || 'work';
+          const shift = item?.shift ?? emp.defaultShift ?? state.settings.defaultShift;
+          const note = item?.note || '';
+          const options = Object.entries(STATUS).map(([key,cfg]) => `<option value="${key}" ${key===status?'selected':''}>${esc(cfg.label)}</option>`).join('');
+          return `<div class="employee-day-row ${active?'':'off-row'}" data-day-row="${esc(emp.id)}">
+            <img class="avatar" src="${employeePhoto(emp)}" alt="">
+            <div class="employee-day-name"><label class="check-box"><input class="day-enable" type="checkbox" ${active?'checked':''}><span><strong>${esc(emp.name)}</strong><span>${esc(emp.defaultShift || 'Sem jornada padrão')}</span></span></label></div>
+            <select class="day-status" ${active?'':'disabled'}>${options}</select>
+            <input class="day-shift" value="${esc(shift)}" placeholder="Jornada" ${active?'':'disabled'}>
+            <input class="day-note" value="${esc(note)}" placeholder="Observação" ${active?'':'disabled'}>
+          </div>`;
+        }).join('');
+        openModal('dayModalBackdrop');
+      }
+
+      function saveDay() {
+        if (!selectedDayISO || !canEdit()) return;
+        state.schedules[selectedDayISO] ||= {};
+        $$('#dayEmployeeList [data-day-row]').forEach(row => {
+          const employeeId = row.dataset.dayRow;
+          const enabled = row.querySelector('.day-enable').checked;
+          if (!enabled) { delete state.schedules[selectedDayISO][employeeId]; return; }
+          const status = row.querySelector('.day-status').value;
+          let shift = row.querySelector('.day-shift').value.trim();
+          const note = row.querySelector('.day-note').value.trim();
+          if (['off','vacation','bank'].includes(status)) shift = '';
+          state.schedules[selectedDayISO][employeeId] = { status, shift, note };
+        });
+        if (Object.keys(state.schedules[selectedDayISO]).length === 0) delete state.schedules[selectedDayISO];
+        saveState();
+        closeModal('dayModalBackdrop');
+        renderCalendar();
+        renderMatrix();
+        toast('Escala atualizada', `Os lançamentos de ${capitalize(formatDateLong(fromISO(selectedDayISO)))} foram salvos.`, 'success');
+      }
+
+      function openAssignmentModal(iso, employeeId) {
+        const emp = getEmployee(employeeId);
+        if (!canAccessEmployee(emp)) return;
+        const item = assignment(iso,employeeId);
+        const date = fromISO(iso);
+        editingAssignment = { iso, employeeId };
+        $('assignmentModalSubtitle').textContent = capitalize(formatDateLong(date));
+        if (isViewer()) {
+          $('assignmentModalTitle').textContent = 'Detalhes da escala';
+          if (!item) {
+            $('assignmentModalBody').innerHTML = `<div class="empty-state"><div class="empty-icon">${icon('calendar','icon-lg')}</div><h3>Sem escala cadastrada</h3><p>Não existe um lançamento para esta data.</p></div>`;
+          } else {
+            const cfg = STATUS[item.status] || STATUS.work;
+            $('assignmentModalBody').innerHTML = `<div class="detail-profile"><img class="avatar lg" src="${employeePhoto(emp)}" alt=""><div><h4>${esc(emp.name)}</h4><p>${esc(emp.role)} · ${esc(getTeam(emp.teamId)?.name || '')}</p></div></div><div class="detail-grid"><div class="detail-item"><span>Status</span><strong><span class="status-badge ${cfg.className}"><span class="status-dot"></span>${esc(cfg.label)}</span></strong></div><div class="detail-item"><span>Jornada</span><strong>${esc(item.shift || 'Não se aplica')}</strong></div></div>${item.note?`<div class="detail-note"><strong>Observação</strong><br>${esc(item.note)}</div>`:''}`;
+          }
+          $('assignmentModalFoot').innerHTML = `<button class="btn btn-secondary" data-close-modal="assignmentModalBackdrop">Fechar</button>`;
+        } else {
+          $('assignmentModalTitle').textContent = item ? 'Editar lançamento' : 'Adicionar lançamento';
+          const selectedStatus = item?.status || 'work';
+          const options = Object.entries(STATUS).map(([key,cfg])=>`<option value="${key}" ${key===selectedStatus?'selected':''}>${esc(cfg.label)}</option>`).join('');
+          $('assignmentModalBody').innerHTML = `<div class="detail-profile"><img class="avatar lg" src="${employeePhoto(emp)}" alt=""><div><h4>${esc(emp.name)}</h4><p>${esc(emp.role)} · ${esc(emp.code)}</p></div></div><div class="form-grid"><div class="form-field"><label for="assignmentStatus">Status</label><select id="assignmentStatus">${options}</select></div><div class="form-field"><label for="assignmentShift">Jornada</label><input id="assignmentShift" value="${esc(item?.shift ?? emp.defaultShift ?? '')}" maxlength="30"></div><div class="form-field full"><label for="assignmentNote">Observação</label><textarea id="assignmentNote" placeholder="Observação opcional">${esc(item?.note || '')}</textarea></div></div>`;
+          $('assignmentModalFoot').innerHTML = `${item?`<button class="btn btn-danger" id="deleteAssignmentBtn">${icon('trash')}Excluir lançamento</button>`:''}<button class="btn btn-secondary" data-close-modal="assignmentModalBackdrop">Cancelar</button><button class="btn btn-primary" id="saveAssignmentBtn">${icon('check')}Salvar</button>`;
+        }
+        openModal('assignmentModalBackdrop');
+      }
+
+      function saveAssignment() {
+        if (!editingAssignment || !canEdit()) return;
+        const { iso, employeeId } = editingAssignment;
+        const status = $('assignmentStatus').value;
+        let shift = $('assignmentShift').value.trim();
+        const note = $('assignmentNote').value.trim();
+        if (['off','vacation','bank'].includes(status)) shift = '';
+        state.schedules[iso] ||= {};
+        state.schedules[iso][employeeId] = { status, shift, note };
+        saveState(); closeModal('assignmentModalBackdrop'); renderCalendar(); renderMatrix();
+        toast('Lançamento salvo', 'A escala do colaborador foi atualizada.', 'success');
+      }
+
+      function deleteAssignment() {
+        if (!editingAssignment || !canEdit()) return;
+        const { iso, employeeId } = editingAssignment;
+        if (!confirm('Excluir este lançamento da escala?')) return;
+        if (state.schedules[iso]) {
+          delete state.schedules[iso][employeeId];
+          if (!Object.keys(state.schedules[iso]).length) delete state.schedules[iso];
+        }
+        saveState(); closeModal('assignmentModalBackdrop'); renderCalendar(); renderMatrix();
+        toast('Lançamento removido', 'A data ficou sem escala para esse colaborador.', 'success');
+      }
+
+      function openBulkModal() {
+        if (!canEdit()) return;
+        const first = startOfMonth(viewDate);
+        const last = new Date(viewDate.getFullYear(),viewDate.getMonth()+1,0);
+        $('bulkStart').value = toISO(first);
+        $('bulkEnd').value = toISO(last);
+        $('bulkShift').value = state.settings.defaultShift || '08:00 - 17:20';
+        $('bulkStatus').value = 'work';
+        $('bulkNote').value = '';
+        $('bulkPreserve').checked = true;
+        $('bulkEmployeeGrid').innerHTML = teamAllEmployees().map(emp=>`<label class="employee-check"><input type="checkbox" value="${esc(emp.id)}" checked><img class="avatar" src="${employeePhoto(emp)}" alt=""><strong>${esc(emp.name)}</strong></label>`).join('');
+        openModal('bulkModalBackdrop');
+      }
+
+      function applyBulk() {
+        const start = fromISO($('bulkStart').value);
+        const end = fromISO($('bulkEnd').value);
+        if (isNaN(start) || isNaN(end) || start > end) { toast('Período inválido','Confira as datas inicial e final.','error'); return; }
+        const weekdays = new Set($$('#bulkWeekdays input:checked').map(i=>Number(i.value)));
+        const employees = $$('#bulkEmployeeGrid input:checked').map(i=>i.value);
+        if (!weekdays.size || !employees.length) { toast('Seleção incompleta','Escolha pelo menos um dia da semana e um colaborador.','error'); return; }
+        const status = $('bulkStatus').value;
+        let shift = $('bulkShift').value.trim();
+        if (['off','vacation','bank'].includes(status)) shift = '';
+        const note = $('bulkNote').value.trim();
+        const preserve = $('bulkPreserve').checked;
+        let changed = 0;
+        for (let cursor = new Date(start); cursor <= end; cursor.setDate(cursor.getDate()+1)) {
+          if (!weekdays.has(cursor.getDay())) continue;
+          const iso = toISO(cursor);
+          state.schedules[iso] ||= {};
+          employees.forEach(employeeId => {
+            if (preserve && state.schedules[iso][employeeId]) return;
+            state.schedules[iso][employeeId] = { status, shift, note };
+            changed++;
+          });
+        }
+        saveState(); closeModal('bulkModalBackdrop'); renderCalendar(); renderMatrix();
+        toast('Preenchimento concluído', `${changed} lançamento${changed===1?' foi aplicado':'s foram aplicados'} à escala.`, 'success');
+      }
+
+      function openEmployeeModal(employeeId = null) {
+        if (!canEdit()) return;
+        const emp = employeeId ? getEmployee(employeeId) : null;
+        if (emp && !canAccessEmployee(emp)) return;
+        $('employeeModalTitle').textContent = emp ? 'Editar colaborador' : 'Novo colaborador';
+        $('employeeId').value = emp?.id || '';
+        $('employeeName').value = emp?.name || '';
+        $('employeeCode').value = emp?.code || '';
+        $('employeeRole').value = emp?.role || 'Agente de Atendimento';
+        $('employeeEmail').value = emp?.email || '';
+        $('employeeShift').value = emp?.defaultShift || state.settings.defaultShift || '';
+        $('employeePhone').value = emp?.phone || '';
+        employeePhotoDraft = emp?.photo || null;
+        $('employeePhotoPreview').src = emp ? employeePhoto(emp) : avatarData('Novo Colaborador','#0b6be7');
+        openModal('employeeModalBackdrop');
+      }
+
+      function saveEmployee() {
+        const form = $('employeeForm');
+        if (!form.reportValidity()) return;
+        const id = $('employeeId').value || `emp-${Date.now().toString(36)}`;
+        const existing = getEmployee(id);
+        const name = $('employeeName').value.trim();
+        const data = {
+          id,
+          teamId: session.teamId,
+          name,
+          code: $('employeeCode').value.trim(),
+          role: $('employeeRole').value.trim() || 'Agente de Atendimento',
+          email: $('employeeEmail').value.trim(),
+          phone: $('employeePhone').value.trim(),
+          defaultShift: $('employeeShift').value.trim(),
+          photo: employeePhotoDraft,
+          color: existing?.color || randomColor(name)
+        };
+        if (existing) Object.assign(existing,data); else state.employees.push(data);
+        saveState(); populateSelectors(); closeModal('employeeModalBackdrop'); renderEmployees(); renderCalendar(); renderMatrix();
+        toast(existing?'Colaborador atualizado':'Colaborador cadastrado', `${name} já está disponível na escala.`, 'success');
+      }
+
+      function deleteEmployee(id) {
+        const emp = getEmployee(id); if (!canAccessEmployee(emp)) return;
+        if (!confirm(`Excluir ${emp.name}? Os lançamentos de escala desse colaborador também serão removidos.`)) return;
+        state.employees = state.employees.filter(e => e.id !== id);
+        Object.keys(state.schedules).forEach(iso => {
+          delete state.schedules[iso][id];
+          if (!Object.keys(state.schedules[iso]).length) delete state.schedules[iso];
+        });
+        if (isViewer() && session.employeeId === id) session = createViewerSession(null, emp.teamId);
+        saveState(); populateSelectors(); renderEmployees(); renderCalendar(); renderMatrix();
+        toast('Colaborador excluído', 'O cadastro e seus lançamentos foram removidos.', 'success');
+      }
+
+      function randomColor(seed) {
+        const colors = ['#0b6be7','#7754d8','#087f9b','#d47b05','#cf2d3a','#168b5a','#0758bd','#9a5a15','#b7438e','#49647f'];
+        let hash = 0; for (const ch of seed) hash = ((hash<<5)-hash)+ch.charCodeAt(0);
+        return colors[Math.abs(hash)%colors.length];
+      }
+
+      async function resizeImage(file, max = 360, quality = .82) {
+        if (!file.type.startsWith('image/')) throw new Error('Arquivo não é uma imagem');
+        const dataUrl = await readFile(file);
+        const image = await loadImage(dataUrl);
+        const scale = Math.min(1, max / Math.max(image.width,image.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.width*scale));
+        canvas.height = Math.max(1, Math.round(image.height*scale));
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image,0,0,canvas.width,canvas.height);
+        return canvas.toDataURL('image/jpeg',quality);
+      }
+      function readFile(file) { return new Promise((resolve,reject)=>{ const r = new FileReader(); r.onload=()=>resolve(r.result); r.onerror=reject; r.readAsDataURL(file); }); }
+      function loadImage(src) { return new Promise((resolve,reject)=>{ const i = new Image(); i.onload=()=>resolve(i); i.onerror=reject; i.src=src; }); }
+
+      function saveSettings() {
+        if (!isAdmin()) return;
+        state.settings.systemName = $('settingSystemName').value.trim() || 'Gazin Escalas';
+        state.settings.department = $('settingDepartment').value.trim() || 'Atendimento ao Cliente';
+        state.settings.defaultShift = $('settingDefaultShift').value.trim() || '08:00 - 17:20';
+        saveState(); applyBranding();
+        toast('Configurações salvas','A identidade e os padrões do sistema foram atualizados.','success');
+      }
+
+      function exportJSON() {
+        downloadBlob(JSON.stringify(state,null,2), `backup_gazin_escalas_${toISO(new Date())}.json`, 'application/json;charset=utf-8');
+      }
+
+      function exportCSV() {
+        const rows = [['Data','Dia da semana','Equipe','Matrícula','Colaborador','Status','Jornada','Observação']];
+        const days = daysInMonth(viewDate);
+        const employees = isViewer() ? currentTeamEmployees() : teamAllEmployees();
+        for (let d=1; d<=days; d++) {
+          const date = new Date(viewDate.getFullYear(),viewDate.getMonth(),d);
+          const iso = toISO(date);
+          employees.forEach(emp => {
+            const item = assignment(iso,emp.id);
+            if (!item) return;
+            rows.push([iso,WEEKDAY_NAMES[date.getDay()],getTeam(emp.teamId)?.name||'',emp.code,emp.name,STATUS[item.status]?.label||item.status,item.shift||'',item.note||'']);
+          });
+        }
+        const csv = '\ufeff' + rows.map(row => row.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(';')).join('\r\n');
+        downloadBlob(csv, `escala_${slug(getTeam(session.teamId)?.name || 'equipe')}_${viewDate.getFullYear()}_${String(viewDate.getMonth()+1).padStart(2,'0')}.csv`, 'text/csv;charset=utf-8');
+      }
+
+      function slug(text) { return normalize(text).replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,''); }
+      function downloadBlob(content, name, type) {
+        const blob = new Blob([content],{type});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }
+
+      async function importJSONFile(file) {
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (!validateState(parsed)) throw new Error('Estrutura de backup inválida');
+          if (!confirm('Importar este backup substituirá todos os dados locais. Deseja continuar?')) return;
+          state = migrateState(parsed);
+          saveState(); clearSession();
+          toast('Backup importado','Os dados foram carregados. Entre novamente para continuar.','success');
+          setTimeout(()=>location.reload(),350);
+        } catch (error) {
+          toast('Falha na importação', error.message || 'O arquivo selecionado não é um backup válido.', 'error');
+        }
+      }
+
+      function resetDemo() {
+        if (!confirm('Restaurar os dados demonstrativos? Todas as alterações locais serão apagadas.')) return;
+        state = createDemoState(); saveState(); clearSession(); try { localStorage.removeItem(VIEWER_KEY); localStorage.removeItem(VIEWER_SCOPE_KEY); } catch {} location.reload();
+      }
+
+      function openModal(id) {
+        const el = $(id); if (!el) return;
+        el.classList.add('open'); el.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+      }
+      function closeModal(id) {
+        const el = $(id); if (!el) return;
+        el.classList.remove('open'); el.setAttribute('aria-hidden','true');
+        if (!$$('.modal-backdrop.open').length) document.body.style.overflow='';
+      }
+
+      function toast(title,message,type='') {
+        const node = document.createElement('div'); node.className = `toast ${type}`;
+        node.innerHTML = `${icon(type==='error'?'alert':'check')}<div><strong>${esc(title)}</strong><span>${esc(message)}</span></div>`;
+        $('toastStack').appendChild(node);
+        setTimeout(()=>{ node.style.opacity='0'; node.style.transform='translateY(8px)'; setTimeout(()=>node.remove(),220); },4200);
+      }
+
+      function openSidebar() { $('sidebar').classList.add('open'); $('sidebarOverlay').classList.add('open'); }
+      function closeSidebar() { $('sidebar').classList.remove('open'); $('sidebarOverlay').classList.remove('open'); }
+
+      function bindEvents() {
+        $('togglePassword').addEventListener('click', () => {
+          const input = $('accessPassword'); input.type = input.type === 'password' ? 'text' : 'password';
+          $('togglePassword').innerHTML = icon(input.type === 'password' ? 'eye' : 'eye-off');
+        });
+        $('restrictedLoginForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const login = normalize($('accessLogin').value);
+          const password = $('accessPassword').value;
+          const user = (state.users || []).find(item => item.active !== false && (normalize(item.username) === login || normalize(item.email) === login) && item.password === password);
+          if (!user) {
+            $('restrictedLoginError').textContent = 'Usuário ou senha inválidos. Verifique os dados e tente novamente.';
+            return;
+          }
+          $('restrictedLoginError').textContent = '';
+          const preferredTeam = session?.teamId;
+          session = {
+            role:user.role,
+            userId:user.id,
+            teamId:user.role === 'admin' ? (getTeam(preferredTeam)?.id || state.teams[0]?.id || null) : user.teamId
+          };
+          enterApp();
+        });
+        $('backToViewerBtn').addEventListener('click', closeRestrictedLogin);
+        $('viewerRestrictedBtn').addEventListener('click', showLogin);
+        $('sessionActionBtn').addEventListener('click', () => {
+          closeSidebar();
+          if (canEdit()) enterViewer();
+          else showLogin();
+        });
+        $('viewerTeamSelect').addEventListener('change', e => {
+          if (!isViewer()) return;
+          const employeeId = populateViewerEmployees(e.target.value);
+          enterViewer(employeeId, e.target.value, false, viewerScope());
+        });
+        $('viewerEmployeeSelect').addEventListener('change', e => {
+          if (!isViewer() || !e.target.value) return;
+          enterViewer(e.target.value, $('viewerTeamSelect').value, false, viewerScope());
+        });
+        $$('[data-viewer-scope]').forEach(button => button.addEventListener('click', () => {
+          if (!isViewer()) return;
+          const scope = button.dataset.viewerScope === 'mine' ? 'mine' : 'team';
+          if (viewerScope() === scope) return;
+          session.viewScope = scope;
+          persistViewerScope(scope);
+          syncViewerScopeButtons();
+          applyRoleVisibility();
+          renderAll();
+          navigate('calendar');
+        }));
+        $('adminTeamSelect').addEventListener('change', e => {
+          if (!isAdmin() || !getTeam(e.target.value)) return;
+          session.teamId = e.target.value;
+          saveSession();
+          applyRoleVisibility();
+          renderAll();
+          navigate('calendar');
+          toast('Núcleo alterado', `Agora você está administrando ${getTeam(session.teamId)?.name || 'o núcleo selecionado'}.`, 'success');
+        });
+        $$('.nav-btn[data-page]').forEach(btn => btn.addEventListener('click',()=>navigate(btn.dataset.page)));
+        $('topbarHelpBtn').addEventListener('click',()=>navigate('help'));
+        $('mobileMenuBtn').addEventListener('click',openSidebar);
+        $('sidebarOverlay').addEventListener('click',closeSidebar);
+
+        $('prevMonthBtn').addEventListener('click',()=>changeMonth(-1));
+        $('nextMonthBtn').addEventListener('click',()=>changeMonth(1));
+        $('matrixPrevBtn').addEventListener('click',()=>changeMonth(-1));
+        $('matrixNextBtn').addEventListener('click',()=>changeMonth(1));
+        $('todayBtn').addEventListener('click',()=>{viewDate=startOfMonth(new Date());renderCalendar();renderMatrix();});
+        $('monthTitleBtn').addEventListener('click',()=>{ try{$('monthPicker').showPicker();}catch{$('monthPicker').click();} });
+        $('monthPicker').addEventListener('change',e=>{ if(!e.target.value)return; const [y,m]=e.target.value.split('-').map(Number); viewDate=new Date(y,m-1,1);renderCalendar();renderMatrix(); });
+        $('calendarSearch').addEventListener('input',renderCalendar);
+        $('matrixSearch').addEventListener('input',renderMatrix);
+        $('showAbsencesToggle').addEventListener('change',renderCalendar);
+        $('printCalendarBtn').addEventListener('click',()=>window.print());
+        $('printMatrixBtn').addEventListener('click',()=>window.print());
+        $('openBulkBtn').addEventListener('click',openBulkModal);
+        $('openBulkFromMatrixBtn').addEventListener('click',openBulkModal);
+
+        $('calendarGrid').addEventListener('click',e=>{
+          const assignmentBtn = e.target.closest('[data-assignment-date][data-assignment-employee]');
+          if (assignmentBtn) { e.stopPropagation(); openAssignmentModal(assignmentBtn.dataset.assignmentDate,assignmentBtn.dataset.assignmentEmployee); return; }
+          const openDayBtn = e.target.closest('[data-open-day]');
+          if (openDayBtn) { e.stopPropagation(); openDayModal(openDayBtn.dataset.openDay); return; }
+          const cell = e.target.closest('.day-cell[data-date]');
+          if (!cell) return;
+          openDayModal(cell.dataset.date);
+        });
+        $('matrixTable').addEventListener('click',e=>{
+          const btn=e.target.closest('[data-assignment-date][data-assignment-employee]'); if(btn) openAssignmentModal(btn.dataset.assignmentDate,btn.dataset.assignmentEmployee);
+        });
+
+        $('dayEmployeeList').addEventListener('change',e=>{
+          if (!e.target.classList.contains('day-enable')) return;
+          const row=e.target.closest('[data-day-row]'); const enabled=e.target.checked; row.classList.toggle('off-row',!enabled); row.querySelectorAll('select,input:not(.day-enable)').forEach(el=>el.disabled=!enabled);
+        });
+        $('saveDayBtn').addEventListener('click',saveDay);
+        $('assignmentModalFoot').addEventListener('click',e=>{
+          if(e.target.closest('#saveAssignmentBtn')) saveAssignment();
+          if(e.target.closest('#deleteAssignmentBtn')) deleteAssignment();
+        });
+        $('applyBulkBtn').addEventListener('click',applyBulk);
+        $('bulkStatus').addEventListener('change',()=>{
+          const status=$('bulkStatus').value; const disable=['off','vacation','bank'].includes(status); $('bulkShift').disabled=disable; if(disable)$('bulkShift').value=''; else if(!$('bulkShift').value)$('bulkShift').value=state.settings.defaultShift||'';
+        });
+
+        $('addEmployeeBtn').addEventListener('click',()=>openEmployeeModal());
+        $('employeeSearch').addEventListener('input',renderEmployees);
+        $('employeeGrid').addEventListener('click',e=>{
+          const edit=e.target.closest('[data-edit-employee]'); if(edit){openEmployeeModal(edit.dataset.editEmployee);return;}
+          const del=e.target.closest('[data-delete-employee]'); if(del)deleteEmployee(del.dataset.deleteEmployee);
+        });
+        $('chooseEmployeePhotoBtn').addEventListener('click',()=>$('employeePhotoInput').click());
+        $('employeePhotoInput').addEventListener('change',async e=>{
+          const file=e.target.files?.[0]; if(!file)return;
+          try{employeePhotoDraft=await resizeImage(file,360,.82);$('employeePhotoPreview').src=employeePhotoDraft;}catch(error){toast('Imagem inválida',error.message,'error');}
+          e.target.value='';
+        });
+        $('removeEmployeePhotoBtn').addEventListener('click',()=>{employeePhotoDraft=null;$('employeePhotoPreview').src=avatarData($('employeeName').value||'Novo Colaborador','#0b6be7');});
+        $('employeeName').addEventListener('input',()=>{if(!employeePhotoDraft)$('employeePhotoPreview').src=avatarData($('employeeName').value||'Novo Colaborador','#0b6be7');});
+        $('saveEmployeeBtn').addEventListener('click',saveEmployee);
+
+        $('saveSettingsBtn').addEventListener('click',saveSettings);
+        $('chooseLogoBtn').addEventListener('click',()=>$('logoFileInput').click());
+        $('logoFileInput').addEventListener('change',async e=>{
+          const file=e.target.files?.[0];if(!file)return;
+          try{state.settings.logo=await resizeImage(file,500,.9);saveState();renderSettings();applyBranding();toast('Logo atualizado','A nova marca já aparece no menu.','success');}catch(error){toast('Imagem inválida',error.message,'error');}
+          e.target.value='';
+        });
+        $('removeLogoBtn').addEventListener('click',()=>{state.settings.logo=null;saveState();renderSettings();applyBranding();});
+        $('exportJsonBtn').addEventListener('click',exportJSON);
+        $('importJsonBtn').addEventListener('click',()=>$('importJsonInput').click());
+        $('importJsonInput').addEventListener('change',e=>{const file=e.target.files?.[0];if(file)importJSONFile(file);e.target.value='';});
+        $('exportCsvBtn').addEventListener('click',exportCSV);
+        $('resetDemoBtn').addEventListener('click',resetDemo);
+
+        $$('[data-close-modal]').forEach(btn=>btn.addEventListener('click',()=>closeModal(btn.dataset.closeModal)));
+        $$('.modal-backdrop').forEach(backdrop=>backdrop.addEventListener('mousedown',e=>{if(e.target===backdrop)closeModal(backdrop.id);}));
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'){const open=$$('.modal-backdrop.open').pop();if(open)closeModal(open.id);else closeSidebar();}});
+      }
+
+      function changeMonth(amount) { viewDate=addMonths(viewDate,amount);renderCalendar();renderMatrix(); }
+
+      initialize();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,315 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Escala mensal para o Departamento de Atendimento ao Cliente da Gazin." />
+  <title>Gazin Escalas | Atendimento ao Cliente</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden">
+    <symbol id="i-calendar" viewBox="0 0 24 24"><path d="M7 3v4M17 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 20v-1.5A3.5 3.5 0 0 0 12.5 15h-5A3.5 3.5 0 0 0 4 18.5V20M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7ZM17 8a3 3 0 0 1 0 6M17.5 15a3.5 3.5 0 0 1 2.5 3.35V20"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6M4.5 11.5v6c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-6"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V4h10v4M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v6H7z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 20 4.2-1 10.5-10.5-3.2-3.2L5 15.8 4 20ZM13.8 7l3.2 3.2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13M10 10v7M14 10v7"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M3 12s3.2-6 9-6 9 6 9 6-3.2 6-9 6-9-6-9-6Z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="m4 4 16 16M9.9 6.2A8.8 8.8 0 0 1 12 6c5.8 0 9 6 9 6a15.6 15.6 0 0 1-2.1 3M6.3 7.3C4.2 9.1 3 12 3 12s3.2 6 9 6c1.3 0 2.5-.3 3.5-.7M10.2 10.2a2.5 2.5 0 0 0 3.6 3.6"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m5 17 4.5-4 3.2 3 2.3-2 4 3"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6.1 8.4A7 7 0 0 1 18.7 7M17.9 15.6A7 7 0 0 1 5.3 17"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9h-6v-5h-4v5H4z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4M12 16h.01"/></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></symbol>
+  </svg>
+
+  <section class="login-screen" id="loginScreen" hidden>
+    <div class="login-visual">
+      <div class="brand-lockup">
+        <div class="brand-mark logo-mark" aria-hidden="true"><img src="assets/logo-atendimento-icon.svg" alt="" /></div>
+        <div><strong>Gazin Escalas</strong><span>Atendimento ao Cliente</span></div>
+      </div>
+      <div class="login-copy">
+        <div class="eyebrow">Área restrita de gestão</div>
+        <h1>Gestão de escala</h1>
+      </div>
+      <div class="login-feature-grid">
+        <div class="login-feature"><svg class="icon icon-lg"><use href="#i-lock"/></svg><strong>Acesso restrito</strong></div>
+        <div class="login-feature"><svg class="icon icon-lg"><use href="#i-users"/></svg><strong>Núcleos</strong></div>
+        <div class="login-feature"><svg class="icon icon-lg"><use href="#i-eye"/></svg><strong>Consulta</strong></div>
+      </div>
+    </div>
+    <div class="login-panel">
+      <div class="login-card">
+        <button class="btn btn-ghost restricted-back" id="backToViewerBtn" type="button"><svg class="icon"><use href="#i-chevron-left"/></svg>Voltar para a visualização</button>
+        <h2>Área restrita</h2>
+
+        <form class="login-form active" id="restrictedLoginForm">
+          <div class="form-field">
+            <label for="accessLogin">Usuário ou e-mail</label>
+            <div class="input-wrap">
+              <svg class="icon"><use href="#i-users"/></svg>
+              <input id="accessLogin" type="text" autocomplete="username" placeholder="Digite o seu usuário" required />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="accessPassword">Senha de acesso</label>
+            <div class="input-wrap">
+              <svg class="icon"><use href="#i-lock"/></svg>
+              <input id="accessPassword" type="password" autocomplete="current-password" placeholder="Digite a sua senha" required />
+              <button class="password-toggle" id="togglePassword" type="button" aria-label="Mostrar senha"><svg class="icon"><use href="#i-eye"/></svg></button>
+            </div>
+          </div>
+          <button class="login-submit" type="submit"><svg class="icon"><use href="#i-lock"/></svg>Entrar na área de gestão</button>
+          <div class="demo-note"><strong>Acesso de teste:</strong> administrador: <strong>admin</strong> / <strong>1234</strong>.</div>
+          <div class="login-error" id="restrictedLoginError" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="appShell" hidden>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-lockup">
+        <div class="brand-mark logo-mark" id="sidebarBrandMark" aria-hidden="true"><img src="assets/logo-atendimento-icon.svg" alt="" /></div>
+        <div><strong id="sidebarBrandName">Gazin Escalas</strong><span id="sidebarDepartment">Atendimento ao Cliente</span></div>
+      </div>
+      <div class="sidebar-user">
+        <img class="avatar" id="sidebarUserAvatar" alt="Foto do usuário" />
+        <div><strong id="sidebarUserName">Usuário</strong><span id="sidebarUserRole">Perfil</span></div>
+      </div>
+      <div class="nav-group-label">Planejamento</div>
+      <nav class="nav-list" aria-label="Navegação principal">
+        <button class="nav-btn active" data-page="calendar"><svg class="icon"><use href="#i-calendar"/></svg>Escala mensal</button>
+        <button class="nav-btn" data-page="matrix"><svg class="icon"><use href="#i-grid"/></svg>Grade da equipe</button>
+        <button class="nav-btn editor-only" data-page="employees"><svg class="icon"><use href="#i-users"/></svg>Colaboradores</button>
+      </nav>
+      <div class="nav-group-label">Gestão</div>
+      <nav class="nav-list">
+        <button class="nav-btn admin-only" data-page="data"><svg class="icon"><use href="#i-database"/></svg>Dados da escala</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-foot">
+        <button class="nav-btn" id="sessionActionBtn"><svg class="icon"><use href="#i-lock"/></svg><span id="sessionActionLabel">Área restrita</span></button>
+      </div>
+    </aside>
+
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu"><svg class="icon icon-lg"><use href="#i-menu"/></svg></button>
+          <div class="topbar-title"><small id="topbarBreadcrumb">Departamento de Atendimento ao Cliente</small><h1 id="topbarPageTitle">Escala mensal</h1></div>
+        </div>
+        <div class="topbar-actions">
+          <label class="admin-team-control admin-only" for="adminTeamSelect"><span>Núcleo</span><select id="adminTeamSelect" aria-label="Selecionar núcleo"></select></label>
+          <span class="role-badge" id="topbarRoleBadge"><svg class="icon"><use href="#i-eye"/></svg>Visualização</span>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="page active" id="page-calendar">
+          <div class="viewer-picker-card card viewer-only">
+            <div class="viewer-picker-copy">
+              <div class="viewer-picker-icon"><svg class="icon icon-lg"><use href="#i-eye"/></svg></div>
+              <div><strong>Consulta da escala</strong></div>
+            </div>
+            <div class="viewer-picker-fields">
+              <div class="viewer-picker-field"><label for="viewerTeamSelect">Núcleo</label><select id="viewerTeamSelect"></select></div>
+              <div class="viewer-picker-field"><label for="viewerEmployeeSelect">Meu nome</label><select id="viewerEmployeeSelect"></select></div>
+              <div class="viewer-picker-field">
+                <label>Visualização da escala</label>
+                <div class="viewer-scope-toggle" role="group" aria-label="Escolher visualização da escala">
+                  <button class="viewer-scope-btn active" id="viewerScopeTeamBtn" type="button" data-viewer-scope="team" aria-pressed="true"><svg class="icon"><use href="#i-users"/></svg>Equipe completa</button>
+                  <button class="viewer-scope-btn" id="viewerScopeMineBtn" type="button" data-viewer-scope="mine" aria-pressed="false"><svg class="icon"><use href="#i-filter"/></svg>Somente eu</button>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-secondary" id="viewerRestrictedBtn" type="button"><svg class="icon"><use href="#i-lock"/></svg>Área restrita</button>
+          </div>
+          <div class="page-hero">
+            <div><h2 id="calendarHeroTitle">Escala mensal da equipe</h2></div>
+            <div class="toolbar">
+              <button class="btn btn-secondary" id="printCalendarBtn"><svg class="icon"><use href="#i-print"/></svg>Imprimir</button>
+              <button class="btn btn-primary editor-only" id="openBulkBtn"><svg class="icon"><use href="#i-plus"/></svg>Preencher período</button>
+            </div>
+          </div>
+
+          <div class="calendar-toolbar-card card">
+            <div class="month-nav">
+              <button class="icon-btn" id="prevMonthBtn" aria-label="Mês anterior"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+              <button class="btn btn-ghost month-title" id="monthTitleBtn" type="button">Mês</button>
+              <input class="month-picker" id="monthPicker" type="month" />
+              <button class="icon-btn" id="nextMonthBtn" aria-label="Próximo mês"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+              <button class="btn btn-soft btn-sm" id="todayBtn">Hoje</button>
+            </div>
+            <div class="toolbar-right">
+              <div class="search-box editor-only"><svg class="icon"><use href="#i-search"/></svg><input id="calendarSearch" type="search" placeholder="Buscar colaborador" /></div>
+              <label class="switch-line editor-only"><span class="switch"><input type="checkbox" id="showAbsencesToggle" /><span class="slider"></span></span>Mostrar folgas, férias e banco de horas</label>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="calendarKpis"></div>
+          <div class="calendar-card card">
+            <div class="calendar-weekdays"><div>Segunda</div><div>Terça</div><div>Quarta</div><div>Quinta</div><div>Sexta</div><div>Sábado</div><div>Domingo</div></div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </div>
+          <div class="legend" id="statusLegend"></div>
+        </section>
+
+        <section class="page" id="page-matrix">
+          <div class="page-hero">
+            <div><h2>Grade mensal da equipe</h2></div>
+            <div class="toolbar"><button class="btn btn-secondary" id="printMatrixBtn"><svg class="icon"><use href="#i-print"/></svg>Imprimir grade</button><button class="btn btn-primary editor-only" id="openBulkFromMatrixBtn"><svg class="icon"><use href="#i-plus"/></svg>Preencher período</button></div>
+          </div>
+          <div class="calendar-toolbar-card card">
+            <div class="month-nav">
+              <button class="icon-btn" id="matrixPrevBtn"><svg class="icon"><use href="#i-chevron-left"/></svg></button>
+              <div class="month-title" id="matrixMonthTitle">Mês</div>
+              <button class="icon-btn" id="matrixNextBtn"><svg class="icon"><use href="#i-chevron-right"/></svg></button>
+            </div>
+            <div class="toolbar-right"><div class="search-box editor-only"><svg class="icon"><use href="#i-search"/></svg><input id="matrixSearch" type="search" placeholder="Buscar colaborador" /></div></div>
+          </div>
+          <div class="matrix-card card"><div class="matrix-scroll" id="matrixScroll"><table class="matrix-table" id="matrixTable"></table></div></div>
+          <div class="weekly-hours-card card" id="weeklyHoursSummary"></div>
+          <div class="legend" id="matrixLegend"></div>
+        </section>
+
+        <section class="page" id="page-employees">
+          <div class="page-hero">
+            <div><h2>Colaboradores da equipe</h2></div>
+            <div class="toolbar"><button class="btn btn-primary" id="addEmployeeBtn"><svg class="icon"><use href="#i-plus"/></svg>Novo colaborador</button></div>
+          </div>
+          <div class="employee-controls">
+            <div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="employeeSearch" type="search" placeholder="Buscar por nome, matrícula ou e-mail" /></div>
+            <span class="role-badge" id="employeeCountBadge"><svg class="icon"><use href="#i-users"/></svg>0 colaboradores</span>
+          </div>
+          <div class="employee-grid" id="employeeGrid"></div>
+        </section>
+
+        <section class="page" id="page-data">
+          <div class="page-hero">
+            <div><h2>Dados da escala</h2></div>
+          </div>
+          <div class="settings-grid">
+            <div class="settings-card card">
+              <h3>Identidade da escala</h3>
+              <div class="form-grid">
+                <div class="form-field"><label for="settingSystemName">Nome da escala</label><input id="settingSystemName" maxlength="40" /></div>
+                <div class="form-field"><label for="settingDepartment">Departamento</label><input id="settingDepartment" maxlength="60" /></div>
+                <div class="form-field full"><label>Logo opcional</label><div class="photo-picker"><div class="logo-preview" id="logoPreview"></div><div><input id="logoFileInput" type="file" accept="image/*" hidden /><button class="btn btn-secondary" id="chooseLogoBtn"><svg class="icon"><use href="#i-image"/></svg>Selecionar logo</button><button class="btn btn-ghost btn-sm" id="removeLogoBtn">Remover</button></div></div></div>
+                <div class="form-field"><label for="settingWorkRegime">Regime de jornada</label><select id="settingWorkRegime"><option value="5x2">5x2 · 40h semanais</option><option value="6x1">6x1 · 44h semanais</option><option value="custom">Personalizado</option></select></div>
+                <div class="form-field"><label for="settingDefaultShift">Jornada padrão</label><input id="settingDefaultShift" class="shift-input" placeholder="Ex.: 08:00 - 17:20" maxlength="30" autocomplete="off" /></div>
+                <div class="form-field"><label for="settingWeeklyTarget">Meta semanal padrão</label><input id="settingWeeklyTarget" placeholder="40:00" maxlength="12" /></div>
+                <div class="form-field"><label for="settingWeeklyWorkDays">Dias ativos por semana</label><input id="settingWeeklyWorkDays" type="number" min="1" max="7" step="1" placeholder="5" /></div>
+                <div class="form-field"><label for="settingBreakMinutes">Intervalo padrão</label><input id="settingBreakMinutes" type="number" min="0" max="240" step="5" placeholder="60" /></div>
+              </div>
+              <button class="btn btn-primary" id="saveSettingsBtn"><svg class="icon"><use href="#i-check"/></svg>Salvar identidade</button>
+              <div class="storage-meter"><div class="storage-track"><div class="storage-bar" id="storageBar"></div></div><div class="storage-meta"><span id="storageUsed">0 KB usados</span><span>Uso local</span></div></div>
+            </div>
+
+            <div class="settings-card card">
+              <h3>Acessos e permissões</h3>
+              <div class="action-list" id="accessAccountList"></div>
+            </div>
+
+            <div class="settings-card card">
+              <h3>Backup e exportação</h3>
+              <div class="action-list">
+                <div class="action-row"><div><strong>Backup completo</strong></div><button class="btn btn-secondary btn-sm" id="exportJsonBtn"><svg class="icon"><use href="#i-download"/></svg>Baixar JSON</button></div>
+                <div class="action-row"><div><strong>Importar backup</strong></div><div><input id="importJsonInput" type="file" accept="application/json,.json" hidden /><button class="btn btn-secondary btn-sm" id="importJsonBtn"><svg class="icon"><use href="#i-upload"/></svg>Importar</button></div></div>
+                <div class="action-row"><div><strong>Escala do mês</strong></div><button class="btn btn-secondary btn-sm" id="exportCsvBtn"><svg class="icon"><use href="#i-download"/></svg>Baixar CSV</button></div>
+                <div class="action-row"><div><strong>Base local</strong></div><button class="btn btn-danger btn-sm" id="resetDemoBtn"><svg class="icon"><use href="#i-refresh"/></svg>Restaurar</button></div>
+              </div>
+              <div class="settings-note" style="margin-top:18px"><svg class="icon"><use href="#i-alert"/></svg><div><strong>Ambiente offline.</strong> Permissões locais no navegador.</div></div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal: dia -->
+  <div class="modal-backdrop" id="dayModalBackdrop" aria-hidden="true">
+    <section class="modal wide" role="dialog" aria-modal="true" aria-labelledby="dayModalTitle">
+      <div class="modal-head"><div><h3 id="dayModalTitle">Editar escala do dia</h3><p id="dayModalSubtitle"></p></div><button class="modal-close" data-close-modal="dayModalBackdrop" aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+      <div class="modal-body"><div class="employee-day-list" id="dayEmployeeList"></div></div>
+      <div class="modal-foot"><button class="btn btn-secondary" data-close-modal="dayModalBackdrop">Cancelar</button><button class="btn btn-primary editor-only" id="saveDayBtn"><svg class="icon"><use href="#i-check"/></svg>Salvar dia</button></div>
+    </section>
+  </div>
+
+  <!-- Modal: lançamento individual / detalhe -->
+  <div class="modal-backdrop" id="assignmentModalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="assignmentModalTitle">
+      <div class="modal-head"><div><h3 id="assignmentModalTitle">Detalhes da escala</h3><p id="assignmentModalSubtitle"></p></div><button class="modal-close" data-close-modal="assignmentModalBackdrop" aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+      <div class="modal-body" id="assignmentModalBody"></div>
+      <div class="modal-foot" id="assignmentModalFoot"></div>
+    </section>
+  </div>
+
+  <!-- Modal: lote -->
+  <div class="modal-backdrop" id="bulkModalBackdrop" aria-hidden="true">
+    <section class="modal wide" role="dialog" aria-modal="true" aria-labelledby="bulkModalTitle">
+      <div class="modal-head"><div><h3 id="bulkModalTitle">Preencher período</h3></div><button class="modal-close" data-close-modal="bulkModalBackdrop" aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-field"><label for="bulkStart">Data inicial</label><input id="bulkStart" type="date" /></div>
+          <div class="form-field"><label for="bulkEnd">Data final</label><input id="bulkEnd" type="date" /></div>
+          <div class="form-field full"><label>Dias da semana</label><div class="weekday-selector" id="bulkWeekdays"></div></div>
+          <div class="form-field"><label for="bulkStatus">Status</label><select id="bulkStatus"></select></div>
+          <div class="form-field"><label for="bulkShift">Jornada</label><input id="bulkShift" class="shift-input" placeholder="Ex.: 08:00 - 17:20" maxlength="30" autocomplete="off" /></div>
+          <div class="form-field full"><label for="bulkNote">Observação opcional</label><textarea id="bulkNote" placeholder="Ex.: plantão especial, treinamento, alteração de horário..."></textarea></div>
+          <div class="form-field full"><label>Colaboradores</label><div class="employee-check-grid" id="bulkEmployeeGrid"></div></div>
+          <div class="form-field full"><label class="check-box"><input id="bulkPreserve" type="checkbox" checked />Manter lançamentos que já existirem nas datas selecionadas</label></div>
+        </div>
+      </div>
+      <div class="modal-foot"><button class="btn btn-secondary" data-close-modal="bulkModalBackdrop">Cancelar</button><button class="btn btn-primary" id="applyBulkBtn"><svg class="icon"><use href="#i-check"/></svg>Aplicar na escala</button></div>
+    </section>
+  </div>
+
+  <!-- Modal: colaborador -->
+  <div class="modal-backdrop" id="employeeModalBackdrop" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="employeeModalTitle">
+      <div class="modal-head"><div><h3 id="employeeModalTitle">Novo colaborador</h3></div><button class="modal-close" data-close-modal="employeeModalBackdrop" aria-label="Fechar"><svg class="icon"><use href="#i-x"/></svg></button></div>
+      <div class="modal-body">
+        <form id="employeeForm">
+          <input type="hidden" id="employeeId" />
+          <div class="form-field"><label>Foto do colaborador</label><div class="photo-picker"><img class="photo-preview" id="employeePhotoPreview" alt="Prévia da foto" /><div><input id="employeePhotoInput" type="file" accept="image/*" hidden /><button class="btn btn-secondary" id="chooseEmployeePhotoBtn" type="button"><svg class="icon"><use href="#i-image"/></svg>Selecionar foto</button><button class="btn btn-ghost btn-sm" id="removeEmployeePhotoBtn" type="button">Remover foto</button></div></div></div>
+          <div class="form-grid">
+            <div class="form-field full"><label for="employeeName">Nome completo</label><input id="employeeName" required maxlength="80" /></div>
+            <div class="form-field"><label for="employeeCode">Matrícula</label><input id="employeeCode" maxlength="20" /></div>
+            <div class="form-field"><label for="employeeRole">Função</label><input id="employeeRole" value="Agente de Atendimento" maxlength="50" /></div>
+            <div class="form-field full"><label for="employeeEmail">E-mail</label><input id="employeeEmail" type="email" maxlength="100" /></div>
+            <div class="form-field"><label for="employeeShift">Jornada padrão</label><input id="employeeShift" class="shift-input" placeholder="Ex.: 08:00 - 17:20" maxlength="30" autocomplete="off" /></div>
+            <div class="form-field"><label for="employeePhone">Ramal / contato</label><input id="employeePhone" maxlength="30" /></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-foot"><button class="btn btn-secondary" data-close-modal="employeeModalBackdrop">Cancelar</button><button class="btn btn-primary" id="saveEmployeeBtn"><svg class="icon"><use href="#i-check"/></svg>Salvar colaborador</button></div>
+    </section>
+  </div>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+  <script src="assets/js/official-data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
+

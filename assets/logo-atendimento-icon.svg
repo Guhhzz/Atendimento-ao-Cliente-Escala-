@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="16 14 64 66" role="img" aria-labelledby="title desc">
+  <title id="title">Atendimento ao Cliente</title>
+  <desc id="desc">Icone de atendente com headset proporcional.</desc>
+  <defs>
+    <linearGradient id="blue" x1="35" x2="61" y1="25" y2="74" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1b91ff"/>
+      <stop offset="1" stop-color="#075ee8"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="48" cy="39" r="15" fill="url(#blue)" stroke="#fff" stroke-width="4"/>
+  <path d="M26 76c5-15 13-23 22-23s17 8 22 23H26Z" fill="url(#blue)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+
+  <path d="M25 46c0-15 10-28 23-28s23 13 23 28" fill="none" stroke="#3d3d3d" stroke-width="6" stroke-linecap="round"/>
+  <rect x="21" y="44" width="9" height="17" rx="4.5" fill="#3d3d3d"/>
+  <rect x="66" y="44" width="9" height="17" rx="4.5" fill="#3d3d3d"/>
+  <path d="M70 58c-2 8-8 13-17 14" fill="none" stroke="#3d3d3d" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="52" cy="72" r="3.2" fill="#075ee8" stroke="#fff" stroke-width="2"/>
+</svg>
