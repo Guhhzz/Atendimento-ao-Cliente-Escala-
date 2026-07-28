@@ -5,6 +5,7 @@
       const SESSION_KEY = 'gazinEscalasSession_v2';
       const VIEWER_KEY = 'gazinEscalasViewerEmployee_v1';
       const VIEWER_SCOPE_KEY = 'gazinEscalasViewerScope_v1';
+      const THEME_KEY = 'gazinEscalasTheme_v1';
       const WEEKDAY_NAMES = ['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
       const WEEKDAY_SHORT = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
       const ACTIVE_STATUSES = new Set(['work','home','oncall','training']);
@@ -47,6 +48,7 @@
       let editingAssignment = null;
       let employeePhotoDraft = null;
       let activeShiftInput = null;
+      let activeCalendarPreviewCell = null;
 
       const $ = (id) => document.getElementById(id);
       const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -441,6 +443,30 @@
         return avatarData(currentUser()?.name || (isAdmin() ? 'Administrador' : coordinatorName(session?.teamId)), '#2b82f0');
       }
 
+      function rememberedTheme() {
+        try { return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light'; }
+        catch { return 'light'; }
+      }
+
+      function applyTheme(theme) {
+        const nextTheme = theme === 'dark' ? 'dark' : 'light';
+        document.body.dataset.theme = nextTheme;
+        const toggle = $('themeToggle');
+        const label = $('themeToggleLabel');
+        if (!toggle || !label) return;
+        const dark = nextTheme === 'dark';
+        toggle.setAttribute('aria-pressed', String(dark));
+        toggle.setAttribute('aria-label', dark ? 'Alternar para modo claro' : 'Alternar para modo escuro');
+        label.textContent = dark ? 'Claro' : 'Escuro';
+      }
+
+      function toggleTheme() {
+        const nextTheme = document.body.dataset.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(nextTheme);
+        try { localStorage.setItem(THEME_KEY, nextTheme); }
+        catch (error) { console.warn('Preferência de tema não pôde ser salva:', error); }
+      }
+
       function enhanceSelects(root = document) {
         $$('select', root).forEach(select => {
           if (select.dataset.smartSelect === 'true') {
@@ -717,10 +743,12 @@
       }
 
       function initialize() {
+        applyTheme(rememberedTheme());
         bindEvents();
         buildStatusOptions();
         buildBulkWeekdays();
         setupShiftSuggestions();
+        setupCalendarPreview();
         if (!session || !isSessionValid(session) || isViewer()) session = createViewerSession();
         populateSelectors();
         enterApp(false);
@@ -841,6 +869,7 @@
       }
 
       function renderCalendar() {
+        hideCalendarDayPreview();
         $('monthTitleBtn').textContent = capitalize(formatMonth(viewDate));
         $('monthPicker').value = `${viewDate.getFullYear()}-${String(viewDate.getMonth()+1).padStart(2,'0')}`;
         const grid = $('calendarGrid');
@@ -848,8 +877,6 @@
         const offset = (first.getDay() + 6) % 7;
         const start = new Date(first.getFullYear(), first.getMonth(), 1 - offset);
         const cellCount = Math.max(35, Math.ceil((offset + daysInMonth(viewDate)) / 7) * 7);
-        const search = normalize($('calendarSearch').value);
-        const showAbsences = $('showAbsencesToggle').checked;
         const viewerTeamMode = isViewerTeamMode();
         const viewerPersonalMode = isViewerPersonalMode();
         let html = '';
@@ -858,10 +885,7 @@
           const iso = toISO(date);
           const outside = date.getMonth() !== viewDate.getMonth();
           const weekend = date.getDay() === 0 || date.getDay() === 6;
-          const entries = currentTeamEmployees()
-            .filter(emp => !search || normalize(`${emp.name} ${emp.code}`).includes(search))
-            .map(emp => ({ emp, item: assignment(iso, emp.id) }))
-            .filter(x => x.item && (viewerPersonalMode || (viewerTeamMode ? ACTIVE_STATUSES.has(x.item.status) : (showAbsences || ACTIVE_STATUSES.has(x.item.status)))));
+          const entries = calendarEntriesForDay(iso);
           const max = viewerPersonalMode ? 1 : 5;
           const visible = entries.slice(0,max);
           const chips = visible.map(({emp,item}) => scheduleChip(emp,item,iso)).join('');
@@ -876,16 +900,131 @@
         renderCalendarKpis();
       }
 
+      function calendarEntriesForDay(iso) {
+        const search = normalize($('calendarSearch')?.value || '');
+        const showAbsences = Boolean($('showAbsencesToggle')?.checked);
+        const viewerTeamMode = isViewerTeamMode();
+        const viewerPersonalMode = isViewerPersonalMode();
+        return currentTeamEmployees()
+          .filter(emp => !search || normalize(`${emp.name} ${emp.code}`).includes(search))
+          .map(emp => ({ emp, item: assignment(iso, emp.id) }))
+          .filter(x => x.item && (viewerPersonalMode || (viewerTeamMode ? ACTIVE_STATUSES.has(x.item.status) : (showAbsences || ACTIVE_STATUSES.has(x.item.status)))))
+          .sort((a,b) => {
+            const aActive = ACTIVE_STATUSES.has(a.item.status) ? 0 : 1;
+            const bActive = ACTIVE_STATUSES.has(b.item.status) ? 0 : 1;
+            if (aActive !== bActive) return aActive - bActive;
+            return a.emp.name.localeCompare(b.emp.name,'pt-BR');
+          });
+      }
+
       function scheduleChip(emp,item,iso) {
         const cfg = STATUS[item.status] || STATUS.work;
         const meta = item.shift || cfg.label;
-        return `<button class="schedule-chip ${cfg.className}" data-assignment-date="${iso}" data-assignment-employee="${esc(emp.id)}" title="${esc(`${emp.name} — ${cfg.label}${item.shift?` — ${item.shift}`:''}${item.note?` — ${item.note}`:''}`)}">
+        return `<button class="schedule-chip ${cfg.className}" data-assignment-date="${iso}" data-assignment-employee="${esc(emp.id)}" aria-label="${esc(`${emp.name} — ${cfg.label}${item.shift?` — ${item.shift}`:''}${item.note?` — ${item.note}`:''}`)}">
           <img class="avatar" src="${employeePhoto(emp)}" alt="" />
           <span class="chip-main"><span class="chip-name">${esc(firstName(emp.name))}</span><span class="chip-meta"><span class="status-dot"></span><span class="chip-time">${esc(meta)}</span>${item.note?`<span class="note-indicator">${icon('note')}</span>`:''}</span></span>
         </button>`;
       }
 
       function firstName(name) { return String(name||'').trim().split(/\s+/)[0] || 'Colaborador'; }
+
+      function setupCalendarPreview() {
+        if ($('calendarDayPreview')) return;
+        const preview = document.createElement('div');
+        preview.id = 'calendarDayPreview';
+        preview.className = 'calendar-day-preview';
+        preview.hidden = true;
+        document.body.appendChild(preview);
+
+        const grid = $('calendarGrid');
+        grid.addEventListener('mouseover', event => {
+          if (!window.matchMedia('(hover: hover)').matches) return;
+          const cell = event.target.closest('.day-cell[data-date]');
+          if (!cell || !grid.contains(cell)) return;
+          showCalendarDayPreview(cell, event);
+        });
+        grid.addEventListener('mousemove', event => {
+          const preview = $('calendarDayPreview');
+          if (preview?.hidden || !activeCalendarPreviewCell) return;
+          positionCalendarDayPreview(event, activeCalendarPreviewCell);
+        });
+        grid.addEventListener('mouseout', event => {
+          const cell = event.target.closest('.day-cell[data-date]');
+          if (!cell || cell.contains(event.relatedTarget)) return;
+          hideCalendarDayPreview();
+        });
+        grid.addEventListener('focusin', event => {
+          const cell = event.target.closest('.day-cell[data-date]');
+          if (cell) showCalendarDayPreview(cell, event);
+        });
+        grid.addEventListener('focusout', event => {
+          const nextCell = event.relatedTarget?.closest?.('.day-cell[data-date]');
+          if (nextCell === activeCalendarPreviewCell) return;
+          hideCalendarDayPreview();
+        });
+        window.addEventListener('scroll', hideCalendarDayPreview, true);
+        window.addEventListener('resize', hideCalendarDayPreview);
+      }
+
+      function showCalendarDayPreview(cell, event = null) {
+        const preview = $('calendarDayPreview');
+        if (!preview || !cell?.dataset.date) return;
+        activeCalendarPreviewCell = cell;
+        const html = calendarDayPreviewHTML(cell.dataset.date);
+        if (!html) {
+          hideCalendarDayPreview();
+          return;
+        }
+        preview.innerHTML = html;
+        preview.hidden = false;
+        positionCalendarDayPreview(event, cell);
+      }
+
+      function hideCalendarDayPreview() {
+        const preview = $('calendarDayPreview');
+        if (preview) preview.hidden = true;
+        activeCalendarPreviewCell = null;
+      }
+
+      function positionCalendarDayPreview(event, cell) {
+        const preview = $('calendarDayPreview');
+        if (!preview || preview.hidden) return;
+        const width = Math.min(336, window.innerWidth - 24);
+        const pointerX = typeof event?.clientX === 'number' ? event.clientX : null;
+        const pointerY = typeof event?.clientY === 'number' ? event.clientY : null;
+        const rect = cell.getBoundingClientRect();
+        const sourceX = pointerX ?? rect.right;
+        const sourceY = pointerY ?? rect.top + 18;
+        const height = Math.min(preview.offsetHeight || 260, window.innerHeight - 24);
+        let left = sourceX + 16;
+        let top = sourceY + 16;
+        if (left + width > window.innerWidth - 12) left = Math.max(12, sourceX - width - 16);
+        if (top + height > window.innerHeight - 12) top = Math.max(12, window.innerHeight - height - 12);
+        preview.style.width = `${width}px`;
+        preview.style.left = `${left}px`;
+        preview.style.top = `${top}px`;
+      }
+
+      function calendarDayPreviewHTML(iso) {
+        const date = fromISO(iso);
+        const entries = calendarEntriesForDay(iso);
+        const activeEntries = entries.filter(({item}) => ACTIVE_STATUSES.has(item.status));
+        const noteCount = entries.filter(({item}) => item.note).length;
+        const title = capitalize(formatDateLong(date));
+        const summary = `${activeEntries.length} em jornada${noteCount ? ` · ${noteCount} observação${noteCount===1?'':'ões'}` : ''}`;
+        if (!entries.length) {
+          return '';
+        }
+        const rows = entries.slice(0,7).map(({emp,item}) => {
+          const cfg = STATUS[item.status] || STATUS.work;
+          return `<div class="calendar-preview-row ${cfg.className}">
+            <img class="avatar sm" src="${employeePhoto(emp)}" alt="" />
+            <div class="calendar-preview-main"><strong>${esc(emp.name)}</strong><span><span class="status-dot"></span>${esc(cfg.label)}${item.shift ? ` · ${esc(item.shift)}` : ''}</span>${item.note ? `<em>${esc(item.note)}</em>` : ''}</div>
+          </div>`;
+        }).join('');
+        const more = entries.length > 7 ? `<div class="calendar-preview-more">+${entries.length - 7} colaborador${entries.length - 7 === 1 ? '' : 'es'}</div>` : '';
+        return `<div class="calendar-preview-head"><strong>${esc(title)}</strong><span>${esc(summary)}</span></div><div class="calendar-preview-list">${rows}${more}</div>`;
+      }
 
       function renderCalendarKpis() {
         const y = viewDate.getFullYear(), m = viewDate.getMonth();
@@ -1431,6 +1570,7 @@
         });
         $('backToViewerBtn').addEventListener('click', closeRestrictedLogin);
         $('viewerRestrictedBtn').addEventListener('click', showLogin);
+        $('themeToggle').addEventListener('click', toggleTheme);
         $('sessionActionBtn').addEventListener('click', () => {
           closeSidebar();
           if (canEdit()) enterViewer();

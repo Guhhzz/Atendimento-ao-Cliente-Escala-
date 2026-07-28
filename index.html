@@ -38,6 +38,8 @@
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9h-6v-5h-4v5H4z"/></symbol>
     <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 19h18.4L12 3Z"/><path d="M12 9v4M12 16h.01"/></symbol>
     <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 5h16l-6 7v6l-4 2v-8L4 5Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.4A7.7 7.7 0 0 1 9.6 4a7.8 7.8 0 1 0 10.4 10.4Z"/></symbol>
   </svg>
 
   <section class="login-screen" id="loginScreen" hidden>
@@ -117,6 +119,13 @@
         <div class="topbar-left">
           <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu"><svg class="icon icon-lg"><use href="#i-menu"/></svg></button>
           <div class="topbar-title"><small id="topbarBreadcrumb">Departamento de Atendimento ao Cliente</small><h1 id="topbarPageTitle">Escala mensal</h1></div>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar para modo escuro" aria-pressed="false">
+            <span class="theme-toggle-icon" aria-hidden="true">
+              <svg class="icon theme-icon-light"><use href="#i-sun"/></svg>
+              <svg class="icon theme-icon-dark"><use href="#i-moon"/></svg>
+            </span>
+            <span id="themeToggleLabel">Escuro</span>
+          </button>
         </div>
         <div class="topbar-actions">
           <label class="admin-team-control admin-only" for="adminTeamSelect"><span>Núcleo</span><select id="adminTeamSelect" aria-label="Selecionar núcleo"></select></label>
