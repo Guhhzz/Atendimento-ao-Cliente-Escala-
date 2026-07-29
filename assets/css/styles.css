@@ -713,9 +713,16 @@
       border-radius: 15px;
       background: rgba(248,251,255,.98);
       box-shadow: 0 22px 56px rgba(4,22,51,.28);
-      pointer-events: none;
+      pointer-events: auto;
+      cursor: default;
+      overscroll-behavior: contain;
+      scrollbar-gutter: stable;
       backdrop-filter: blur(14px);
     }
+    .calendar-day-preview::-webkit-scrollbar { width: 10px; }
+    .calendar-day-preview::-webkit-scrollbar-track { background: transparent; }
+    .calendar-day-preview::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 999px; background: rgba(88,112,141,.46); background-clip: content-box; }
+    .calendar-day-preview::-webkit-scrollbar-thumb:hover { background: rgba(44,134,255,.62); background-clip: content-box; }
     .calendar-preview-head {
       padding: 2px 2px 10px;
       border-bottom: 1px solid var(--line);

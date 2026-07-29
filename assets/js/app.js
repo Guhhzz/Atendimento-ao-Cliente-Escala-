@@ -50,6 +50,7 @@
       let employeePhotoDraft = null;
       let activeShiftInput = null;
       let activeCalendarPreviewCell = null;
+      let calendarPreviewCloseTimer = null;
 
       const $ = (id) => document.getElementById(id);
       const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
@@ -1026,32 +1027,36 @@
         preview.className = 'calendar-day-preview';
         preview.hidden = true;
         document.body.appendChild(preview);
+        preview.addEventListener('mouseenter', cancelCalendarPreviewHide);
+        preview.addEventListener('mouseleave', scheduleCalendarPreviewHide);
 
         const grid = $('calendarGrid');
         grid.addEventListener('mouseover', event => {
           if (!window.matchMedia('(hover: hover)').matches) return;
           const cell = event.target.closest('.day-cell[data-date]');
           if (!cell || !grid.contains(cell)) return;
+          cancelCalendarPreviewHide();
+          if (cell === activeCalendarPreviewCell && !$('calendarDayPreview')?.hidden) return;
           showCalendarDayPreview(cell, event);
-        });
-        grid.addEventListener('mousemove', event => {
-          const preview = $('calendarDayPreview');
-          if (preview?.hidden || !activeCalendarPreviewCell) return;
-          positionCalendarDayPreview(event, activeCalendarPreviewCell);
         });
         grid.addEventListener('mouseout', event => {
           const cell = event.target.closest('.day-cell[data-date]');
           if (!cell || cell.contains(event.relatedTarget)) return;
-          hideCalendarDayPreview();
+          const preview = $('calendarDayPreview');
+          if (preview?.contains(event.relatedTarget)) return;
+          scheduleCalendarPreviewHide();
         });
         grid.addEventListener('focusin', event => {
           const cell = event.target.closest('.day-cell[data-date]');
-          if (cell) showCalendarDayPreview(cell, event);
+          if (cell) {
+            cancelCalendarPreviewHide();
+            showCalendarDayPreview(cell, event);
+          }
         });
         grid.addEventListener('focusout', event => {
           const nextCell = event.relatedTarget?.closest?.('.day-cell[data-date]');
           if (nextCell === activeCalendarPreviewCell) return;
-          hideCalendarDayPreview();
+          scheduleCalendarPreviewHide();
         });
         window.addEventListener('scroll', hideCalendarDayPreview, true);
         window.addEventListener('resize', hideCalendarDayPreview);
@@ -1060,6 +1065,7 @@
       function showCalendarDayPreview(cell, event = null) {
         const preview = $('calendarDayPreview');
         if (!preview || !cell?.dataset.date) return;
+        cancelCalendarPreviewHide();
         activeCalendarPreviewCell = cell;
         const html = calendarDayPreviewHTML(cell.dataset.date);
         if (!html) {
@@ -1071,7 +1077,18 @@
         positionCalendarDayPreview(event, cell);
       }
 
+      function scheduleCalendarPreviewHide() {
+        clearTimeout(calendarPreviewCloseTimer);
+        calendarPreviewCloseTimer = setTimeout(hideCalendarDayPreview, 180);
+      }
+
+      function cancelCalendarPreviewHide() {
+        clearTimeout(calendarPreviewCloseTimer);
+        calendarPreviewCloseTimer = null;
+      }
+
       function hideCalendarDayPreview() {
+        cancelCalendarPreviewHide();
         const preview = $('calendarDayPreview');
         if (preview) preview.hidden = true;
         activeCalendarPreviewCell = null;
