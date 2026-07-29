@@ -396,6 +396,21 @@
     .sidebar .brand-mark { width: 42px; height: 42px; border-radius: 13px; }
     .sidebar .brand-mark.logo-mark { width: 48px; height: 48px; padding: 4px; }
     .sidebar .brand-lockup strong { font-size: 20px; }
+    .sidebar-logo {
+      width: 72px;
+      height: 68px;
+      display: grid;
+      place-items: center;
+      align-self: center;
+      margin: 0 0 20px;
+      padding: 9px;
+      border-radius: 20px;
+      background:
+        linear-gradient(180deg,rgba(255,255,255,.98),rgba(236,245,255,.94));
+      border: 1px solid rgba(255,255,255,.42);
+      box-shadow: 0 18px 38px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.75);
+    }
+    .sidebar-logo img { width: 100%; height: 100%; object-fit: contain; }
     .sidebar-user { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px; background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.12); }
     .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #dce8f8; border: 2px solid rgba(255,255,255,.78); flex: 0 0 auto; }
     .avatar.sm { width: 30px; height: 30px; border-width: 1px; }
@@ -488,52 +503,6 @@
     }
     .icon-btn { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink-700); }
     .icon-btn:hover { border-color: var(--brand-100); color: var(--brand-700); background: var(--brand-50); }
-    .app-brand-banner {
-      padding: 22px 30px 6px;
-      display: flex;
-      justify-content: center;
-      background: transparent;
-    }
-    .app-brand-lockup {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      min-width: 0;
-      color: #fff;
-      text-align: left;
-    }
-    .app-brand-mark {
-      width: 62px;
-      height: 58px;
-      flex: 0 0 auto;
-      display: grid;
-      place-items: center;
-      padding: 7px;
-      border-radius: 15px;
-      background: #fff;
-      box-shadow: 0 16px 34px rgba(3,22,50,.24);
-    }
-    .app-brand-mark img { width: 100%; height: 100%; object-fit: contain; }
-    .app-brand-copy { min-width: 0; }
-    .app-brand-copy span {
-      display: block;
-      color: #bcd8ff;
-      font-size: 11px;
-      font-weight: 850;
-      letter-spacing: .12em;
-      line-height: 1;
-      text-transform: uppercase;
-    }
-    .app-brand-copy strong {
-      display: block;
-      margin-top: 7px;
-      color: #fff;
-      font-size: clamp(22px, 2.6vw, 34px);
-      line-height: 1.05;
-      letter-spacing: 0;
-      text-shadow: 0 3px 14px rgba(0,0,0,.28);
-    }
     .content { padding: 26px 30px 40px; background: linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)); }
     .page { display: none; }
     .page.active { display: block; animation: fade .22s ease; }
@@ -1066,11 +1035,6 @@
       .admin-team-control span { display: none; }
       .admin-team-control .smart-select { min-width: 138px; }
       .main-shell, .content, .page { max-width: 100vw; overflow-x: hidden; }
-      .app-brand-banner { padding: 18px 14px 2px; }
-      .app-brand-lockup { width: 100%; justify-content: center; gap: 11px; }
-      .app-brand-mark { width: 52px; height: 50px; border-radius: 13px; padding: 6px; }
-      .app-brand-copy { flex: 1 1 auto; max-width: 300px; }
-      .app-brand-copy strong { max-width: 100%; font-size: 20px; line-height: 1.12; white-space: normal; overflow-wrap: anywhere; }
       .content { padding: 20px 14px 34px; }
       .page-hero { align-items: flex-start; flex-direction: column; }
       .page-hero h2 { font-size: 25px; }
@@ -1120,7 +1084,7 @@
     }
     @media print {
       body { background: #fff; }
-      .sidebar, .topbar, .app-brand-banner, .viewer-picker-card, .page-hero .toolbar, .calendar-toolbar-card .toolbar-right, .calendar-toolbar-card .switch-line, .legend, .toast-stack { display: none !important; }
+      .sidebar, .topbar, .viewer-picker-card, .page-hero .toolbar, .calendar-toolbar-card .toolbar-right, .calendar-toolbar-card .switch-line, .legend, .toast-stack { display: none !important; }
       .main-shell { margin: 0; }
       .content { padding: 0; }
       .page:not(.active) { display: none !important; }

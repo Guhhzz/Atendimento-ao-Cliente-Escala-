@@ -844,18 +844,14 @@
       function applyBranding() {
         const name = state.settings.systemName || 'Gazin Escalas';
         const dep = state.settings.department || 'Atendimento ao Cliente';
-        if ($('appBrandSystemName')) $('appBrandSystemName').textContent = name;
-        if ($('appBrandTitle')) $('appBrandTitle').textContent = `Escala do ${dep}`;
         if ($('topbarBreadcrumb')) $('topbarBreadcrumb').textContent = `Departamento de ${dep}`;
         document.title = `${name} | ${dep}`;
-        const mark = $('appBrandMark');
+        const mark = $('sidebarLogo');
         if (!mark) return;
         if (state.settings.logo && /^data:image\//.test(state.settings.logo)) {
-          mark.style.background = '#fff';
           mark.innerHTML = `<img alt="Logo" src="${state.settings.logo}">`;
         } else {
           mark.innerHTML = `<img alt="Logo Atendimento ao Cliente" src="${DEFAULT_LOGO_MARK_SRC}">`;
-          mark.removeAttribute('style');
         }
       }
 
@@ -1671,7 +1667,7 @@
         $('chooseLogoBtn').addEventListener('click',()=>$('logoFileInput').click());
         $('logoFileInput').addEventListener('change',async e=>{
           const file=e.target.files?.[0];if(!file)return;
-          try{state.settings.logo=await resizeImage(file,500,.9);saveState();renderSettings();applyBranding();toast('Logo atualizado','A nova marca já aparece na escala.','success');}catch(error){toast('Imagem inválida',error.message,'error');}
+          try{state.settings.logo=await resizeImage(file,500,.9);saveState();renderSettings();applyBranding();toast('Logo atualizado','A nova marca já aparece no menu.','success');}catch(error){toast('Imagem inválida',error.message,'error');}
           e.target.value='';
         });
         $('removeLogoBtn').addEventListener('click',()=>{state.settings.logo=null;saveState();renderSettings();applyBranding();});
