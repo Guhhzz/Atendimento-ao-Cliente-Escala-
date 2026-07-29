@@ -388,7 +388,7 @@
         linear-gradient(180deg,var(--brand-950),#062f6e 56%,#05285e);
       display: flex;
       flex-direction: column;
-      padding: 24px 18px 18px;
+      padding: 26px 18px 18px;
       box-shadow: 12px 0 36px rgba(4,34,80,.10);
       transition: transform .25s ease;
     }
@@ -408,7 +408,7 @@
     .nav-btn:hover { color: #fff; background: rgba(255,255,255,.08); }
     .nav-btn.active { color: #fff; background: linear-gradient(135deg,rgba(43,130,240,.68),rgba(43,130,240,.35)); box-shadow: inset 0 0 0 1px rgba(255,255,255,.10); }
     .sidebar-spacer { flex: 1; }
-    .sidebar-foot { border-top: 1px solid rgba(255,255,255,.10); padding-top: 14px; }
+    .sidebar-foot { border-top: 1px solid rgba(255,255,255,.10); padding-top: 14px; display: grid; gap: 6px; }
     .sidebar-foot .nav-btn { color: rgba(255,255,255,.62); }
     .main-shell { margin-left: var(--sidebar-w); min-height: 100vh; }
     .topbar {
@@ -427,9 +427,6 @@
     }
     .topbar-left { min-width: 0; display: flex; align-items: center; gap: 14px; }
     .mobile-menu-btn { display: none; border: 0; background: var(--brand-50); color: var(--brand-800); width: 42px; height: 42px; border-radius: 12px; align-items: center; justify-content: center; }
-    .topbar-title { min-width: 0; }
-    .topbar-title small { display: block; color: var(--ink-500); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
-    .topbar-title h1 { margin: 4px 0 0; font-size: 20px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .topbar-actions { display: flex; align-items: center; gap: 10px; }
     .role-badge { display: inline-flex; align-items: center; gap: 7px; padding: 9px 12px; border-radius: 999px; background: var(--brand-50); color: var(--brand-800); font-size: 12px; font-weight: 800; border: 1px solid var(--brand-100); }
     .theme-toggle {
@@ -465,8 +462,78 @@
     .theme-icon-dark { opacity: 0; transform: rotate(-30deg) scale(.7); }
     body[data-theme="dark"] .theme-icon-light { opacity: 0; transform: rotate(30deg) scale(.7); }
     body[data-theme="dark"] .theme-icon-dark { opacity: 1; transform: rotate(0) scale(1); }
+    .sidebar .theme-toggle {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 11px 13px;
+      border: 0;
+      border-radius: 12px;
+      color: rgba(255,255,255,.76);
+      background: transparent;
+      box-shadow: none;
+      font-size: 13px;
+      text-align: left;
+    }
+    .sidebar .theme-toggle:hover {
+      color: #fff;
+      background: rgba(255,255,255,.08);
+      transform: none;
+    }
+    .sidebar .theme-toggle .theme-toggle-icon {
+      width: 25px;
+      height: 25px;
+      color: #d7e9ff;
+      background: rgba(255,255,255,.09);
+      border-color: rgba(255,255,255,.12);
+    }
     .icon-btn { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink-700); }
     .icon-btn:hover { border-color: var(--brand-100); color: var(--brand-700); background: var(--brand-50); }
+    .app-brand-banner {
+      padding: 22px 30px 6px;
+      display: flex;
+      justify-content: center;
+      background: transparent;
+    }
+    .app-brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      min-width: 0;
+      color: #fff;
+      text-align: left;
+    }
+    .app-brand-mark {
+      width: 62px;
+      height: 58px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      padding: 7px;
+      border-radius: 15px;
+      background: #fff;
+      box-shadow: 0 16px 34px rgba(3,22,50,.24);
+    }
+    .app-brand-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .app-brand-copy { min-width: 0; }
+    .app-brand-copy span {
+      display: block;
+      color: #bcd8ff;
+      font-size: 11px;
+      font-weight: 850;
+      letter-spacing: .12em;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+    .app-brand-copy strong {
+      display: block;
+      margin-top: 7px;
+      color: #fff;
+      font-size: clamp(22px, 2.6vw, 34px);
+      line-height: 1.05;
+      letter-spacing: 0;
+      text-shadow: 0 3px 14px rgba(0,0,0,.28);
+    }
     .content { padding: 26px 30px 40px; background: linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)); }
     .page { display: none; }
     .page.active { display: block; animation: fade .22s ease; }
@@ -992,15 +1059,18 @@
       .login-panel { min-height: 100vh; padding: 32px 22px; }
       .topbar { height: 68px; padding: 0 16px; justify-content: flex-start; gap: 10px; }
       .topbar-left { flex: 1 1 auto; }
-      .topbar-title small { display: none; }
-      .topbar-title h1 { font-size: 16px; }
       .topbar-actions { flex: 0 0 auto; gap: 7px; margin-left: auto; }
-      .theme-toggle { width: 42px; min-width: 42px; padding: 0; }
-      .theme-toggle > span:last-child { display: none; }
+      .sidebar .theme-toggle { width: 100%; min-width: 0; padding: 11px 13px; }
+      .sidebar .theme-toggle > span:last-child { display: inline; }
       .role-badge { display: none; }
       .admin-team-control span { display: none; }
       .admin-team-control .smart-select { min-width: 138px; }
       .main-shell, .content, .page { max-width: 100vw; overflow-x: hidden; }
+      .app-brand-banner { padding: 18px 14px 2px; }
+      .app-brand-lockup { width: 100%; justify-content: center; gap: 11px; }
+      .app-brand-mark { width: 52px; height: 50px; border-radius: 13px; padding: 6px; }
+      .app-brand-copy { flex: 1 1 auto; max-width: 300px; }
+      .app-brand-copy strong { max-width: 100%; font-size: 20px; line-height: 1.12; white-space: normal; overflow-wrap: anywhere; }
       .content { padding: 20px 14px 34px; }
       .page-hero { align-items: flex-start; flex-direction: column; }
       .page-hero h2 { font-size: 25px; }
@@ -1050,7 +1120,7 @@
     }
     @media print {
       body { background: #fff; }
-      .sidebar, .topbar, .viewer-picker-card, .page-hero .toolbar, .calendar-toolbar-card .toolbar-right, .calendar-toolbar-card .switch-line, .legend, .toast-stack { display: none !important; }
+      .sidebar, .topbar, .app-brand-banner, .viewer-picker-card, .page-hero .toolbar, .calendar-toolbar-card .toolbar-right, .calendar-toolbar-card .switch-line, .legend, .toast-stack { display: none !important; }
       .main-shell { margin: 0; }
       .content { padding: 0; }
       .page:not(.active) { display: none !important; }

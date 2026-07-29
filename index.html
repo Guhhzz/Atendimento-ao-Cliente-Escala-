@@ -90,10 +90,6 @@
   <div class="app-shell" id="appShell" hidden>
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
     <aside class="sidebar" id="sidebar">
-      <div class="brand-lockup">
-        <div class="brand-mark logo-mark" id="sidebarBrandMark" aria-hidden="true"><img src="assets/logo-atendimento-icon.svg" alt="" /></div>
-        <div><strong id="sidebarBrandName">Gazin Escalas</strong><span id="sidebarDepartment">Atendimento ao Cliente</span></div>
-      </div>
       <div class="sidebar-user">
         <img class="avatar" id="sidebarUserAvatar" alt="Foto do usuário" />
         <div><strong id="sidebarUserName">Usuário</strong><span id="sidebarUserRole">Perfil</span></div>
@@ -110,6 +106,13 @@
       </nav>
       <div class="sidebar-spacer"></div>
       <div class="sidebar-foot">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar para modo escuro" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true">
+            <svg class="icon theme-icon-light"><use href="#i-sun"/></svg>
+            <svg class="icon theme-icon-dark"><use href="#i-moon"/></svg>
+          </span>
+          <span id="themeToggleLabel">Escuro</span>
+        </button>
         <button class="nav-btn" id="sessionActionBtn"><svg class="icon"><use href="#i-lock"/></svg><span id="sessionActionLabel">Área restrita</span></button>
       </div>
     </aside>
@@ -118,20 +121,19 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Abrir menu"><svg class="icon icon-lg"><use href="#i-menu"/></svg></button>
-          <div class="topbar-title"><small id="topbarBreadcrumb">Departamento de Atendimento ao Cliente</small><h1 id="topbarPageTitle">Escala mensal</h1></div>
-          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar para modo escuro" aria-pressed="false">
-            <span class="theme-toggle-icon" aria-hidden="true">
-              <svg class="icon theme-icon-light"><use href="#i-sun"/></svg>
-              <svg class="icon theme-icon-dark"><use href="#i-moon"/></svg>
-            </span>
-            <span id="themeToggleLabel">Escuro</span>
-          </button>
         </div>
         <div class="topbar-actions">
           <label class="admin-team-control admin-only" for="adminTeamSelect"><span>Núcleo</span><select id="adminTeamSelect" aria-label="Selecionar núcleo"></select></label>
           <span class="role-badge" id="topbarRoleBadge"><svg class="icon"><use href="#i-eye"/></svg>Visualização</span>
         </div>
       </header>
+
+      <div class="app-brand-banner" aria-label="Identidade da escala">
+        <div class="app-brand-lockup">
+          <div class="app-brand-mark" id="appBrandMark" aria-hidden="true"><img src="assets/logo-atendimento-icon.svg" alt="" /></div>
+          <div class="app-brand-copy"><span id="appBrandSystemName">Gazin Escalas</span><strong id="appBrandTitle">Escala do Atendimento ao Cliente</strong></div>
+        </div>
+      </div>
 
       <main class="content">
         <section class="page active" id="page-calendar">

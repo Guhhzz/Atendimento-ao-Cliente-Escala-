@@ -844,17 +844,16 @@
       function applyBranding() {
         const name = state.settings.systemName || 'Gazin Escalas';
         const dep = state.settings.department || 'Atendimento ao Cliente';
-        $('sidebarBrandName').textContent = name;
-        $('sidebarDepartment').textContent = dep;
-        $('topbarBreadcrumb').textContent = `Departamento de ${dep}`;
+        if ($('appBrandSystemName')) $('appBrandSystemName').textContent = name;
+        if ($('appBrandTitle')) $('appBrandTitle').textContent = `Escala do ${dep}`;
+        if ($('topbarBreadcrumb')) $('topbarBreadcrumb').textContent = `Departamento de ${dep}`;
         document.title = `${name} | ${dep}`;
-        const mark = $('sidebarBrandMark');
+        const mark = $('appBrandMark');
+        if (!mark) return;
         if (state.settings.logo && /^data:image\//.test(state.settings.logo)) {
-          mark.classList.add('logo-mark');
           mark.style.background = '#fff';
-          mark.innerHTML = `<img alt="Logo" src="${state.settings.logo}" style="width:100%;height:100%;object-fit:contain;padding:5px">`;
+          mark.innerHTML = `<img alt="Logo" src="${state.settings.logo}">`;
         } else {
-          mark.classList.add('logo-mark');
           mark.innerHTML = `<img alt="Logo Atendimento ao Cliente" src="${DEFAULT_LOGO_MARK_SRC}">`;
           mark.removeAttribute('style');
         }
@@ -1179,7 +1178,7 @@
         $$('.page').forEach(p => p.classList.toggle('active', p.id === `page-${page}`));
         $$('.nav-btn[data-page]').forEach(btn => btn.classList.toggle('active', btn.dataset.page === page));
         const titles = {calendar:'Escala mensal',matrix:'Grade da equipe',employees:'Colaboradores',data:'Dados da escala'};
-        $('topbarPageTitle').textContent = titles[page] || 'Gazin Escalas';
+        if ($('topbarPageTitle')) $('topbarPageTitle').textContent = titles[page] || 'Gazin Escalas';
         closeSidebar();
         if (page === 'calendar') renderCalendar();
         if (page === 'matrix') renderMatrix();
@@ -1672,7 +1671,7 @@
         $('chooseLogoBtn').addEventListener('click',()=>$('logoFileInput').click());
         $('logoFileInput').addEventListener('change',async e=>{
           const file=e.target.files?.[0];if(!file)return;
-          try{state.settings.logo=await resizeImage(file,500,.9);saveState();renderSettings();applyBranding();toast('Logo atualizado','A nova marca já aparece no menu.','success');}catch(error){toast('Imagem inválida',error.message,'error');}
+          try{state.settings.logo=await resizeImage(file,500,.9);saveState();renderSettings();applyBranding();toast('Logo atualizado','A nova marca já aparece na escala.','success');}catch(error){toast('Imagem inválida',error.message,'error');}
           e.target.value='';
         });
         $('removeLogoBtn').addEventListener('click',()=>{state.settings.logo=null;saveState();renderSettings();applyBranding();});
