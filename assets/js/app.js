@@ -1130,15 +1130,15 @@
         if (!entries.length) {
           return '';
         }
-        const rows = entries.slice(0,7).map(({emp,item}) => {
+        const rows = entries.map(({emp,item}) => {
           const cfg = STATUS[item.status] || STATUS.work;
           return `<div class="calendar-preview-row ${cfg.className}">
             <img class="avatar sm" src="${employeePhoto(emp)}" alt="" />
             <div class="calendar-preview-main"><strong>${esc(emp.name)}</strong><span><span class="status-dot"></span>${esc(cfg.label)}${item.shift ? ` · ${esc(item.shift)}` : ''}</span>${item.note ? `<em>${esc(item.note)}</em>` : ''}</div>
           </div>`;
         }).join('');
-        const more = entries.length > 7 ? `<div class="calendar-preview-more">+${entries.length - 7} colaborador${entries.length - 7 === 1 ? '' : 'es'}</div>` : '';
-        return `<div class="calendar-preview-head"><strong>${esc(title)}</strong><span>${esc(summary)}</span></div><div class="calendar-preview-list">${rows}${more}</div>`;
+        const total = `<div class="calendar-preview-more">${entries.length} colaborador${entries.length === 1 ? '' : 'es'} listado${entries.length === 1 ? '' : 's'}</div>`;
+        return `<div class="calendar-preview-head"><strong>${esc(title)}</strong><span>${esc(summary)}</span></div><div class="calendar-preview-list">${rows}${total}</div>`;
       }
 
       function renderCalendarKpis() {
