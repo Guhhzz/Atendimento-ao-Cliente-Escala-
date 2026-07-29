@@ -510,8 +510,98 @@
 
     /* Shared controls */
     .page-hero { display: flex; justify-content: space-between; gap: 24px; align-items: flex-end; margin-bottom: 20px; }
-    .page-hero h2 { margin: 0; color: #f8fbff; font-size: 30px; letter-spacing: -.035em; text-shadow: 0 2px 12px rgba(0,0,0,.22); }
+    .page-hero h2 { margin: 0; color: #f8fbff; font-size: 30px; letter-spacing: 0; text-shadow: 0 2px 12px rgba(0,0,0,.22); }
     .page-hero p { margin: 9px 0 0; color: var(--ink-600); line-height: 1.55; }
+    .page-title-shell {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      max-width: 100%;
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1px solid rgba(142,183,235,.28);
+      border-radius: 16px;
+      background:
+        linear-gradient(135deg,rgba(7,28,62,.96),rgba(13,67,129,.88)),
+        var(--brand-900);
+      box-shadow: 0 18px 38px rgba(5,20,46,.22), inset 0 1px 0 rgba(255,255,255,.12);
+      transition: border-color .18s, box-shadow .18s, transform .18s;
+    }
+    .page-hero:hover .page-title-shell {
+      border-color: rgba(82,161,255,.62);
+      box-shadow: 0 20px 44px rgba(5,20,46,.27), inset 0 1px 0 rgba(255,255,255,.16);
+      transform: translateY(-1px);
+    }
+    .page-title-icon {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(162,192,231,.36);
+      border-radius: 14px;
+      color: #eaf4ff;
+      background:
+        linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),
+        rgba(15,52,96,.74);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 14px 30px rgba(4,18,42,.24);
+      transition: transform .18s, border-color .18s, background .18s;
+    }
+    .page-hero:hover .page-title-icon {
+      border-color: rgba(82,161,255,.72);
+      background:
+        linear-gradient(145deg,rgba(44,134,255,.34),rgba(255,255,255,.06)),
+        rgba(12,46,88,.82);
+    }
+    .page-title-copy {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
+    }
+    .page-title-kicker {
+      color: rgba(221,235,255,.76);
+      font-size: 11px;
+      font-weight: 850;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+    .page-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 9px;
+      min-width: 0;
+    }
+    .page-title-action {
+      color: #fff;
+      font-size: 29px;
+      font-weight: 950;
+      line-height: 1.05;
+    }
+    .team-name-chip {
+      max-width: min(48vw, 560px);
+      display: inline-flex;
+      align-items: center;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 7px 11px;
+      border: 1px solid rgba(125,185,255,.42);
+      border-radius: 11px;
+      color: #e9f4ff;
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1;
+      background: linear-gradient(135deg,rgba(44,134,255,.24),rgba(255,255,255,.08));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+    }
+    .page-title-meta {
+      color: rgba(218,231,249,.82);
+      font-size: 12px;
+      font-weight: 780;
+      line-height: 1.3;
+    }
     .toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
     .btn { border: 1px solid transparent; border-radius: 11px; padding: 11px 14px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 750; font-size: 13px; line-height: 1.2; text-align: center; transition: .18s; white-space: nowrap; }
     .btn:hover { transform: translateY(-1px); }
@@ -1038,6 +1128,18 @@
       .content { padding: 20px 14px 34px; }
       .page-hero { align-items: flex-start; flex-direction: column; }
       .page-hero h2 { font-size: 25px; }
+      .page-title-shell { align-items: flex-start; gap: 10px; width: 100%; }
+      .page-title-icon { width: 42px; height: 42px; border-radius: 12px; }
+      .page-title-copy { flex: 1; max-width: calc(100% - 52px); }
+      .page-title-line { gap: 7px; }
+      .page-title-action { font-size: 22px; }
+      .team-name-chip {
+        max-width: 100%;
+        padding: 6px 9px;
+        border-radius: 9px;
+        font-size: 15px;
+      }
+      .page-title-meta { font-size: 11px; }
       .toolbar { width: 100%; }
       .toolbar .btn { flex: 1; }
       .kpi-grid { grid-template-columns: 1fr; }
@@ -1082,16 +1184,312 @@
       .action-row { align-items: flex-start; flex-direction: column; }
       .action-row .btn { width: 100%; }
     }
+    @page {
+      size: A4 landscape;
+      margin: 7mm;
+    }
+
     @media print {
-      body { background: #fff; }
-      .sidebar, .topbar, .viewer-picker-card, .page-hero .toolbar, .calendar-toolbar-card .toolbar-right, .calendar-toolbar-card .switch-line, .legend, .toast-stack { display: none !important; }
-      .main-shell { margin: 0; }
-      .content { padding: 0; }
+      * {
+        box-sizing: border-box;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      html,
+      body {
+        width: 100%;
+        min-height: auto;
+        overflow: visible !important;
+        background: #fff !important;
+      }
+      body {
+        color: #07162e;
+        zoom: 1;
+      }
+      .sidebar,
+      .topbar,
+      .viewer-picker-card,
+      .page-hero .toolbar,
+      .calendar-toolbar-card .toolbar-right,
+      .calendar-toolbar-card .switch-line,
+      .legend,
+      .toast-stack,
+      .modal-backdrop,
+      .calendar-day-preview {
+        display: none !important;
+      }
+      .main-shell {
+        width: 100% !important;
+        margin: 0 !important;
+        min-height: auto;
+      }
+      .content {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        padding: 0 !important;
+        background: #fff !important;
+        overflow: visible !important;
+      }
       .page:not(.active) { display: none !important; }
-      .calendar-toolbar-card, .kpi-card, .calendar-card, .matrix-card, .weekly-hours-card { box-shadow: none; }
-      .calendar-toolbar-card { border: 0; padding: 0 0 12px; }
-      .day-cell { min-height: 125px; break-inside: avoid; }
-      .matrix-scroll { overflow: visible; max-height: none; }
-      .matrix-table thead th, .matrix-table th.employee-col { position: static; }
+      .page.active {
+        width: 100%;
+        display: block !important;
+        animation: none;
+      }
+      .page-hero {
+        align-items: center;
+        justify-content: center;
+        margin: 0 0 4mm;
+        text-align: center;
+      }
+      .page-hero h2 {
+        color: #07162e !important;
+        font-size: 18pt;
+        line-height: 1.15;
+        text-shadow: none;
+      }
+      .page-title-shell {
+        justify-content: center;
+        gap: 2.5mm;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        transform: none !important;
+      }
+      .page-title-icon,
+      .page-title-kicker {
+        display: none;
+      }
+      .page-title-line {
+        justify-content: center;
+        gap: 2mm;
+      }
+      .page-title-action,
+      .team-name-chip,
+      .page-title-meta {
+        color: #07162e !important;
+        text-shadow: none;
+      }
+      .page-title-action {
+        font-size: 18pt;
+      }
+      .team-name-chip {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        box-shadow: none;
+        font-size: 14pt;
+      }
+      .page-title-meta {
+        font-size: 8pt;
+      }
+      .calendar-toolbar-card,
+      .kpi-card,
+      .calendar-card,
+      .matrix-card,
+      .weekly-hours-card {
+        box-shadow: none !important;
+      }
+      .calendar-toolbar-card {
+        justify-content: center;
+        width: 100%;
+        margin: 0 0 4mm;
+        padding: 0;
+        border: 0;
+        background: #fff;
+      }
+      .month-nav {
+        justify-content: center;
+        gap: 3mm;
+      }
+      .month-nav .icon-btn,
+      .month-nav #todayBtn {
+        display: none !important;
+      }
+      .month-title {
+        min-width: 0;
+        padding: 0;
+        color: #07162e;
+        font-size: 14pt;
+        font-weight: 900;
+      }
+      .kpi-grid {
+        display: none !important;
+      }
+      .kpi-card {
+        min-height: 18mm;
+        padding: 3mm;
+        border: 1px solid #b8c7da;
+        border-radius: 4mm;
+        background: #f8fbff !important;
+      }
+      .kpi-card small {
+        color: #58708d;
+        font-size: 7pt;
+        line-height: 1.15;
+      }
+      .kpi-card strong {
+        margin-top: 1.5mm;
+        font-size: 15pt;
+      }
+      .kpi-card .kpi-icon {
+        width: 9mm;
+        height: 9mm;
+        border-radius: 3mm;
+      }
+      .calendar-card {
+        width: 100%;
+        max-width: 100%;
+        margin: 0 auto;
+        overflow: visible !important;
+        border: 1px solid #6f86a8;
+        border-radius: 4mm;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .calendar-weekdays,
+      .calendar-grid {
+        width: 100%;
+        min-width: 0 !important;
+        grid-template-columns: repeat(7,minmax(0,1fr));
+      }
+      .calendar-weekdays div {
+        padding: 2.4mm 1mm;
+        font-size: 7pt;
+        letter-spacing: 0;
+      }
+      .day-cell {
+        min-height: 26mm;
+        height: 26mm;
+        padding: 1.3mm;
+        overflow: hidden;
+        border-color: #b7c6d9;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .day-head {
+        margin-bottom: 1mm;
+      }
+      .day-number {
+        width: 6mm;
+        height: 6mm;
+        border-radius: 2mm;
+        font-size: 7pt;
+      }
+      .day-add {
+        display: none !important;
+      }
+      .schedule-list {
+        gap: .55mm;
+      }
+      .schedule-chip {
+        min-height: 3.5mm;
+        padding: .45mm .8mm;
+        gap: .8mm;
+        border-radius: 1.4mm;
+        box-shadow: none;
+      }
+      .schedule-chip .avatar {
+        display: none;
+      }
+      .chip-name {
+        font-size: 5.9pt;
+        line-height: 1.05;
+      }
+      .chip-meta {
+        gap: .7mm;
+        margin-top: 0;
+      }
+      .chip-main {
+        display: flex;
+        align-items: center;
+        gap: .8mm;
+      }
+      .chip-time {
+        font-size: 5pt;
+        line-height: 1.05;
+      }
+      .status-dot {
+        width: 1.4mm;
+        height: 1.4mm;
+      }
+      .note-indicator .icon {
+        width: 3mm;
+        height: 3mm;
+      }
+      .more-chip,
+      .day-empty {
+        font-size: 6pt;
+      }
+      .day-empty {
+        height: 12mm;
+      }
+      .matrix-card {
+        width: 100%;
+        overflow: visible;
+        border-radius: 3mm;
+        border: 1px solid #b8c7da;
+      }
+      .matrix-scroll {
+        overflow: visible !important;
+        max-height: none !important;
+      }
+      .matrix-table {
+        width: 100% !important;
+        min-width: 0 !important;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: 5.5pt;
+      }
+      .matrix-table thead th,
+      .matrix-table th.employee-col {
+        position: static;
+      }
+      .matrix-table th.employee-col {
+        width: 34mm;
+        min-width: 34mm;
+        padding: 1mm 1.5mm;
+      }
+      .matrix-table thead th {
+        height: 9mm;
+        min-width: 0;
+        font-size: 5.5pt;
+      }
+      .matrix-table tbody th.employee-col {
+        height: 9mm;
+      }
+      .matrix-cell {
+        min-width: 0;
+        height: 9mm;
+        padding: .6mm;
+      }
+      .matrix-employee {
+        gap: 1.2mm;
+      }
+      .matrix-employee .avatar {
+        display: none;
+      }
+      .matrix-employee strong {
+        max-width: 30mm;
+        font-size: 5.6pt;
+      }
+      .matrix-employee span {
+        display: none;
+      }
+      .matrix-status,
+      .matrix-empty {
+        width: 6.5mm;
+        height: 6.5mm;
+        border-radius: 1.8mm;
+        font-size: 5pt;
+      }
+      .weekly-hours-card {
+        margin-top: 4mm;
+        padding: 4mm;
+        border: 1px solid #b8c7da;
+        break-before: page;
+      }
     }
 

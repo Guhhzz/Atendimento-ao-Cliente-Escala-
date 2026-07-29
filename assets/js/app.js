@@ -17,6 +17,7 @@
       const DEFAULT_LOGO_SRC = 'assets/logo-atendimento-cliente.svg';
       const DEFAULT_LOGO_MARK_SRC = 'assets/logo-atendimento-icon.svg';
       const OFFICIAL_DATA_VERSION = window.GAZIN_OFFICIAL_DATA?.version || null;
+      const OFFICIAL_SAMPLE_SCHEDULE_VERSION = 1;
       const HIDDEN_TEAM_IDS = new Set(['coordenadora-geral','gerente-do-atendimento-ao-cliente']);
       const SHIFT_PRESETS = [
         '08:00 - 17:00',
@@ -102,7 +103,7 @@
         if (!official || !Array.isArray(official.teams) || !Array.isArray(official.employees)) return null;
         const teams = official.teams.filter(team => !HIDDEN_TEAM_IDS.has(team.id));
         const employees = official.employees.filter(employee => !HIDDEN_TEAM_IDS.has(employee.teamId));
-        return {
+        const data = {
           version: 7,
           officialDataVersion: official.version || OFFICIAL_DATA_VERSION,
           settings: defaultSettings(),
@@ -129,6 +130,7 @@
           })),
           schedules: {}
         };
+        return ensureOfficialSampleSchedules(data);
       }
 
       function defaultAdminUsers() {
@@ -204,6 +206,70 @@
         }
       }
 
+      function ensureOfficialSampleSchedules(data) {
+        if (!OFFICIAL_DATA_VERSION || data.sampleScheduleVersion === OFFICIAL_SAMPLE_SCHEDULE_VERSION) return data;
+        seedOfficialSampleMonth(data, new Date(2026, 6, 1));
+        data.sampleScheduleVersion = OFFICIAL_SAMPLE_SCHEDULE_VERSION;
+        return data;
+      }
+
+      function seedOfficialSampleMonth(target, monthDate) {
+        const shiftRotation = [
+          '08:00 - 17:00',
+          '08:30 - 17:30',
+          '09:00 - 18:00',
+          '10:00 - 19:00'
+        ];
+        const year = monthDate.getFullYear();
+        const month = monthDate.getMonth();
+        const days = daysInMonth(monthDate);
+        const byTeam = Object.fromEntries(target.teams.map(team => [
+          team.id,
+          target.employees
+            .filter(employee => employee.teamId === team.id && employee.active !== false)
+            .sort((a,b) => a.name.localeCompare(b.name,'pt-BR'))
+        ]));
+
+        target.settings ||= defaultSettings();
+        target.settings.workRegime = '5x2';
+        target.settings.weeklyTarget = '40:00';
+        target.settings.weeklyWorkDays = 5;
+        target.settings.defaultShift ||= DEFAULT_SHIFT;
+        target.settings.breakMinutes = Number(target.settings.breakMinutes ?? DEFAULT_BREAK_MINUTES);
+
+        Object.entries(byTeam).forEach(([teamId, employees], teamIndex) => {
+          employees.forEach((employee, employeeIndex) => {
+            const defaultShift = shiftRotation[(employeeIndex + teamIndex) % shiftRotation.length];
+            if (!employee.defaultShift) employee.defaultShift = defaultShift;
+          });
+        });
+
+        for (let d = 1; d <= days; d++) {
+          const date = new Date(year, month, d);
+          const dow = date.getDay();
+          const key = toISO(date);
+          target.schedules[key] ||= {};
+          target.teams.forEach((team, teamIndex) => {
+            (byTeam[team.id] || []).forEach((employee, employeeIndex) => {
+              if (target.schedules[key][employee.id]) return;
+              const baseShift = employee.defaultShift || shiftRotation[(employeeIndex + teamIndex) % shiftRotation.length];
+              const isWeekend = dow === 0 || dow === 6;
+              let status = isWeekend ? 'off' : 'work';
+              let shift = isWeekend ? '' : baseShift;
+              let note = '';
+
+              if (!isWeekend && dow === 2 && (employeeIndex + teamIndex) % 6 === 0) status = 'home';
+              if (!isWeekend && d === 16 && employeeIndex === teamIndex % Math.max(1, byTeam[team.id].length)) {
+                status = 'training';
+                note = 'Treinamento de alinhamento operacional.';
+              }
+
+              target.schedules[key][employee.id] = { status, shift, note };
+            });
+          });
+        }
+      }
+
       function loadState() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
@@ -248,6 +314,7 @@
         delete data.settings.coordinatorPassword;
         data = applyOfficialRoster(data);
         data = removeHiddenRosterItems(data);
+        data = ensureOfficialSampleSchedules(data);
         data.version = OFFICIAL_DATA_VERSION ? 7 : 4;
         return data;
       }
@@ -821,24 +888,52 @@
           $('sidebarUserName').textContent = employee?.name || 'Colaborador';
           $('sidebarUserRole').textContent = teamMode ? 'Equipe completa · consulta' : `${employee?.role || 'Colaborador'} · consulta`;
           $('topbarRoleBadge').innerHTML = teamMode ? `${icon('users')}Equipe completa · consulta` : `${icon('eye')}Somente eu · consulta`;
-          $('calendarHeroTitle').textContent = teamMode ? `Escala da equipe · ${teamName}` : (employee ? `Escala de ${employee.name}` : 'Minha escala mensal');
           $('sessionActionBtn').innerHTML = `${icon('lock')}<span id="sessionActionLabel">Área restrita</span>`;
         } else if (admin) {
           $('sidebarUserName').textContent = user?.name || 'Administrador';
           $('sidebarUserRole').textContent = `Administrador · ${teamName}`;
           $('topbarRoleBadge').innerHTML = `${icon('lock')}Administrador`;
-          $('calendarHeroTitle').textContent = `Escala mensal · ${teamName}`;
           $('sessionActionBtn').innerHTML = `${icon('logout')}<span id="sessionActionLabel">Sair da área restrita</span>`;
         } else {
           $('sidebarUserName').textContent = user?.name || coordinatorName(session?.teamId);
           $('sidebarUserRole').textContent = `Coordenador · ${teamName}`;
           $('topbarRoleBadge').innerHTML = `${icon('lock')}Coordenador`;
-          $('calendarHeroTitle').textContent = `Escala mensal · ${teamName}`;
           $('sessionActionBtn').innerHTML = `${icon('logout')}<span id="sessionActionLabel">Sair da área restrita</span>`;
         }
+        updateHeroTitles();
         $('sidebarUserAvatar').src = sessionAvatar();
         syncViewerScopeButtons();
         if (admin && getTeam(session.teamId)) $('adminTeamSelect').value = session.teamId;
+      }
+
+      function renderDepartmentTitle(targetId, title, focus, meta, iconName = 'calendar') {
+        const target = $(targetId);
+        if (!target) return;
+        const parts = [title, focus, meta].filter(Boolean);
+        target.setAttribute('aria-label', parts.join(' · '));
+        target.innerHTML = `<span class="page-title-shell">
+          <span class="page-title-icon">${icon(iconName,'icon-lg')}</span>
+          <span class="page-title-copy">
+            <span class="page-title-kicker">Núcleo selecionado</span>
+            <span class="page-title-line"><span class="page-title-action">${esc(title)}</span><span class="team-name-chip">${esc(focus)}</span></span>
+            <span class="page-title-meta">${esc(meta)}</span>
+          </span>
+        </span>`;
+      }
+
+      function updateHeroTitles() {
+        if (!session) return;
+        const teamName = getTeam(session.teamId)?.name || 'Núcleo';
+        const month = capitalize(formatMonth(viewDate));
+        const employees = currentTeamEmployees();
+        const countLabel = `${employees.length} colaborador${employees.length === 1 ? '' : 'es'}`;
+        if (isViewerPersonalMode()) {
+          const employee = getEmployee(session.employeeId);
+          renderDepartmentTitle('calendarHeroTitle', 'Escala individual', employee?.name || 'Minha escala', `${teamName} · ${month}`, 'eye');
+        } else {
+          renderDepartmentTitle('calendarHeroTitle', 'Escala mensal', teamName, `${countLabel} · ${month}`, 'calendar');
+        }
+        renderDepartmentTitle('matrixHeroTitle', 'Grade mensal', teamName, `${countLabel} · ${month}`, 'briefcase');
       }
 
       function applyBranding() {
@@ -865,6 +960,7 @@
 
       function renderCalendar() {
         hideCalendarDayPreview();
+        updateHeroTitles();
         $('monthTitleBtn').textContent = capitalize(formatMonth(viewDate));
         $('monthPicker').value = `${viewDate.getFullYear()}-${String(viewDate.getMonth()+1).padStart(2,'0')}`;
         const grid = $('calendarGrid');
@@ -1053,6 +1149,7 @@
       }
 
       function renderMatrix() {
+        updateHeroTitles();
         $('matrixMonthTitle').textContent = capitalize(formatMonth(viewDate));
         const search = normalize($('matrixSearch').value);
         const employees = currentTeamEmployees().filter(e => !search || normalize(`${e.name} ${e.code}`).includes(search));
