@@ -1058,7 +1058,7 @@
           if (nextCell === activeCalendarPreviewCell) return;
           scheduleCalendarPreviewHide();
         });
-        window.addEventListener('scroll', hideCalendarDayPreview, true);
+        window.addEventListener('scroll', handleCalendarPreviewPageScroll, true);
         window.addEventListener('resize', hideCalendarDayPreview);
       }
 
@@ -1079,7 +1079,7 @@
 
       function scheduleCalendarPreviewHide() {
         clearTimeout(calendarPreviewCloseTimer);
-        calendarPreviewCloseTimer = setTimeout(hideCalendarDayPreview, 180);
+        calendarPreviewCloseTimer = setTimeout(hideCalendarDayPreview, 320);
       }
 
       function cancelCalendarPreviewHide() {
@@ -1092,6 +1092,13 @@
         const preview = $('calendarDayPreview');
         if (preview) preview.hidden = true;
         activeCalendarPreviewCell = null;
+      }
+
+      function handleCalendarPreviewPageScroll(event) {
+        const preview = $('calendarDayPreview');
+        const target = event.target;
+        if (preview && !preview.hidden && target instanceof Node && preview.contains(target)) return;
+        hideCalendarDayPreview();
       }
 
       function positionCalendarDayPreview(event, cell) {
